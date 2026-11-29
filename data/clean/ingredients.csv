@@ -1,0 +1,14 @@
+item_id,item_name,unit,unit_cost,shelf_life_days,daily_waste_rate
+I01,Sirloin,kg,190000,4,0.012
+I02,Tenderloin,kg,260000,4,0.012
+I03,Ribeye,kg,240000,4,0.012
+I04,Wagyu MB5,kg,800000,4,0.01
+I05,Daging Rendang (sapi),kg,130000,3,0.012
+I06,Daging Ayam,kg,45000,2,0.02
+I07,Udang,kg,120000,2,0.045
+I08,Ikan Segar,kg,60000,2,0.045
+I09,Salmon,kg,220000,3,0.04
+I10,Beras,kg,14000,30,0.003
+I11,Kentang,kg,18000,7,0.015
+I12,Sayuran Segar,kg,25000,2,0.045
+I13,Telur,kg,28000,10,0.01

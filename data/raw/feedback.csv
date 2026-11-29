@@ -1,0 +1,991 @@
+feedback_id,order_id,rating,comment
+FB-00001,ORD-000001,5,
+FB-00002,ORD-000020,4,Pelayan ramah dan cepat tanggap
+FB-00003,ORD-000022,5,
+FB-00004,ORD-000026,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00005,ORD-000027,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00006,ORD-000030,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00007,ORD-000033,4,Tempat bersih dan nyaman untuk makan siang
+FB-00008,ORD-000039,4,Pelayan ramah dan cepat tanggap
+FB-00009,ORD-000045,4,Harga bersahabat untuk mahasiswa
+FB-00010,ORD-000054,5,Harga bersahabat untuk mahasiswa
+FB-00011,ORD-000055,4,Promo mahasiswa sangat membantu
+FB-00012,ORD-000069,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00013,ORD-000074,4,Teh talua-nya wangi dan tidak amis
+FB-00014,ORD-000080,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00015,ORD-000086,5,Tempat bersih dan nyaman untuk makan siang
+FB-00016,ORD-000088,4,Harga bersahabat untuk mahasiswa
+FB-00017,ORD-000092,4,Harga sebanding dengan porsi
+FB-00018,ORD-000101,4,Promo mahasiswa sangat membantu
+FB-00019,ORD-000102,3,
+FB-00020,ORD-000103,5,
+FB-00021,ORD-000106,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00022,ORD-000112,4,Teh talua-nya wangi dan tidak amis
+FB-00023,ORD-000113,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00024,ORD-000114,5,Harga bersahabat untuk mahasiswa
+FB-00025,ORD-000122,5,Harga bersahabat untuk mahasiswa
+FB-00026,ORD-000124,4,Pelayan ramah dan cepat tanggap
+FB-00027,ORD-000128,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00028,ORD-000130,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00029,ORD-000132,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00030,ORD-000144,4,
+FB-00031,ORD-000156,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00032,ORD-000164,4,Promo mahasiswa sangat membantu
+FB-00033,ORD-000165,4,Tempat bersih dan nyaman untuk makan siang
+FB-00034,ORD-000170,3,Wagyu-nya mahal untuk ukuran fast casual
+FB-00035,ORD-000173,4,Tempat bersih dan nyaman untuk makan siang
+FB-00036,ORD-000175,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00037,ORD-000179,3,Dapur kewalahan saat ramai
+FB-00038,ORD-000180,5,Tempat bersih dan nyaman untuk makan siang
+FB-00039,ORD-000181,5,Aroma panggangan arangnya terasa
+FB-00040,ORD-000182,4,Pelayan ramah dan cepat tanggap
+FB-00041,ORD-000183,5,Pelayan ramah dan cepat tanggap
+FB-00042,ORD-000189,5,Pelayan ramah dan cepat tanggap
+FB-00043,ORD-000193,5,Pelayan ramah dan cepat tanggap
+FB-00044,ORD-000203,4,Teh talua-nya wangi dan tidak amis
+FB-00045,ORD-000215,5,Pelayan ramah dan cepat tanggap
+FB-00046,ORD-000217,4,Tempat bersih dan nyaman untuk makan siang
+FB-00047,ORD-000222,4,
+FB-00048,ORD-000230,3,Parkir agak sulit
+FB-00049,ORD-000231,4,
+FB-00050,ORD-000233,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00051,ORD-000240,4,Teh talua-nya wangi dan tidak amis
+FB-00052,ORD-000252,3,Wagyu-nya mahal untuk ukuran fast casual
+FB-00053,ORD-000260,5,Pelayan ramah dan cepat tanggap
+FB-00054,ORD-000264,4,Teh talua-nya wangi dan tidak amis
+FB-00055,ORD-000271,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00056,ORD-000275,4,Promo mahasiswa sangat membantu
+FB-00057,ORD-000278,4,Tempat bersih dan nyaman untuk makan siang
+FB-00058,ORD-000288,4,Aroma panggangan arangnya terasa
+FB-00059,ORD-000290,4,Pelayan ramah dan cepat tanggap
+FB-00060,ORD-000292,4,Teh talua-nya wangi dan tidak amis
+FB-00061,ORD-000295,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00062,ORD-000302,5,Teh talua-nya wangi dan tidak amis
+FB-00063,ORD-000306,4,Pelayan ramah dan cepat tanggap
+FB-00064,ORD-000307,5,Teh talua-nya wangi dan tidak amis
+FB-00065,ORD-000309,4,Pelayan ramah dan cepat tanggap
+FB-00066,ORD-000312,4,Tempat bersih dan nyaman untuk makan siang
+FB-00067,ORD-000313,3,Wagyu-nya mahal untuk ukuran fast casual
+FB-00068,ORD-000319,5,Tempat bersih dan nyaman untuk makan siang
+FB-00069,ORD-000322,5,Aroma panggangan arangnya terasa
+FB-00070,ORD-000324,5,
+FB-00071,ORD-000334,3,Pesanan jam makan siang terlalu lama
+FB-00072,ORD-000335,5,Harga bersahabat untuk mahasiswa
+FB-00073,ORD-000336,3,Parkir agak sulit
+FB-00074,ORD-000353,4,
+FB-00075,ORD-000354,5,Harga bersahabat untuk mahasiswa
+FB-00076,ORD-000358,5,
+FB-00077,ORD-000360,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00078,ORD-000364,5,Teh talua-nya wangi dan tidak amis
+FB-00079,ORD-000366,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00080,ORD-000370,5,Teh talua-nya wangi dan tidak amis
+FB-00081,ORD-000381,5,Teh talua-nya wangi dan tidak amis
+FB-00082,ORD-000384,5,Aroma panggangan arangnya terasa
+FB-00083,ORD-000403,5,
+FB-00084,ORD-000405,4,Harga bersahabat untuk mahasiswa
+FB-00085,ORD-000406,3,Antre panjang dan menunggu hampir 25 menit
+FB-00086,ORD-000409,4,Teh talua-nya wangi dan tidak amis
+FB-00087,ORD-000413,4,Harga bersahabat untuk mahasiswa
+FB-00088,ORD-000416,4,Teh talua-nya wangi dan tidak amis
+FB-00089,ORD-000428,5,Teh talua-nya wangi dan tidak amis
+FB-00090,ORD-000455,4,Teh talua-nya wangi dan tidak amis
+FB-00091,ORD-000458,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00092,ORD-000462,4,Promo mahasiswa sangat membantu
+FB-00093,ORD-000467,5,Tempat bersih dan nyaman untuk makan siang
+FB-00094,ORD-000468,4,Harga sebanding dengan porsi
+FB-00095,ORD-000478,3,Promo mahasiswa sangat membantu
+FB-00096,ORD-000482,5,Harga sebanding dengan porsi
+FB-00097,ORD-000487,4,Promo mahasiswa sangat membantu
+FB-00098,ORD-000488,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00099,ORD-000490,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00100,ORD-000493,5,Tempat bersih dan nyaman untuk makan siang
+FB-00101,ORD-000496,5,Aroma panggangan arangnya terasa
+FB-00102,ORD-000521,5,Aroma panggangan arangnya terasa
+FB-00103,ORD-000525,5,Harga sebanding dengan porsi
+FB-00104,ORD-000534,5,Tempat bersih dan nyaman untuk makan siang
+FB-00105,ORD-000542,5,Tempat bersih dan nyaman untuk makan siang
+FB-00106,ORD-000543,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00107,ORD-000553,5,Aroma panggangan arangnya terasa
+FB-00108,ORD-000557,4,Pelayan ramah dan cepat tanggap
+FB-00109,ORD-000562,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00110,ORD-000565,5,Harga sebanding dengan porsi
+FB-00111,ORD-000566,5,Pelayan ramah dan cepat tanggap
+FB-00112,ORD-000571,4,Harga sebanding dengan porsi
+FB-00113,ORD-000572,4,Promo mahasiswa sangat membantu
+FB-00114,ORD-000573,4,Harga bersahabat untuk mahasiswa
+FB-00115,ORD-000575,4,Harga sebanding dengan porsi
+FB-00116,ORD-000581,3,Antre panjang dan menunggu hampir 25 menit
+FB-00117,ORD-000582,4,Tempat bersih dan nyaman untuk makan siang
+FB-00118,ORD-000587,4,Aroma panggangan arangnya terasa
+FB-00119,ORD-000590,4,Aroma panggangan arangnya terasa
+FB-00120,ORD-000592,4,Teh talua-nya wangi dan tidak amis
+FB-00121,ORD-000603,4,Harga sebanding dengan porsi
+FB-00122,ORD-000609,5,
+FB-00123,ORD-000610,4,Aroma panggangan arangnya terasa
+FB-00124,ORD-000614,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00125,ORD-000617,5,Teh talua-nya wangi dan tidak amis
+FB-00126,ORD-000632,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00127,ORD-000633,5,Aroma panggangan arangnya terasa
+FB-00128,ORD-000636,5,Aroma panggangan arangnya terasa
+FB-00129,ORD-000643,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00130,ORD-000654,5,
+FB-00131,ORD-000655,5,
+FB-00132,ORD-000660,4,Tempat bersih dan nyaman untuk makan siang
+FB-00133,ORD-000668,5,Aroma panggangan arangnya terasa
+FB-00134,ORD-000670,3,Wagyu-nya mahal untuk ukuran fast casual
+FB-00135,ORD-000678,4,Tempat bersih dan nyaman untuk makan siang
+FB-00136,ORD-000684,5,Harga sebanding dengan porsi
+FB-00137,ORD-000691,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00138,ORD-000698,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00139,ORD-000699,3,Meja kurang bersih
+FB-00140,ORD-000705,5,Teh talua-nya wangi dan tidak amis
+FB-00141,ORD-000707,3,Rice bowl datang sudah agak dingin
+FB-00142,ORD-000719,4,Aroma panggangan arangnya terasa
+FB-00143,ORD-000724,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00144,ORD-000731,4,Tempat bersih dan nyaman untuk makan siang
+FB-00145,ORD-000733,4,Pelayan ramah dan cepat tanggap
+FB-00146,ORD-000735,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00147,ORD-000736,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00148,ORD-000743,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00149,ORD-000746,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00150,ORD-000749,5,Pelayan ramah dan cepat tanggap
+FB-00151,ORD-000754,5,Aroma panggangan arangnya terasa
+FB-00152,ORD-000757,5,
+FB-00153,ORD-000769,5,Harga bersahabat untuk mahasiswa
+FB-00154,ORD-000803,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00155,ORD-000804,5,Pelayan ramah dan cepat tanggap
+FB-00156,ORD-000811,5,Harga bersahabat untuk mahasiswa
+FB-00157,ORD-000814,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00158,ORD-000815,5,
+FB-00159,ORD-000818,4,Tempat bersih dan nyaman untuk makan siang
+FB-00160,ORD-000819,5,Promo mahasiswa sangat membantu
+FB-00161,ORD-000821,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00162,ORD-000825,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00163,ORD-000826,5,Teh talua-nya wangi dan tidak amis
+FB-00164,ORD-000827,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00165,ORD-000831,3,Parkir agak sulit
+FB-00166,ORD-000835,3,Meja kurang bersih
+FB-00167,ORD-000836,5,Harga sebanding dengan porsi
+FB-00168,ORD-000842,5,Aroma panggangan arangnya terasa
+FB-00169,ORD-000843,5,Pelayan ramah dan cepat tanggap
+FB-00170,ORD-000852,5,Tempat bersih dan nyaman untuk makan siang
+FB-00171,ORD-000854,4,Harga bersahabat untuk mahasiswa
+FB-00172,ORD-000858,4,
+FB-00173,ORD-000864,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00174,ORD-000865,5,Tempat bersih dan nyaman untuk makan siang
+FB-00175,ORD-000867,5,
+FB-00176,ORD-000879,4,Tempat bersih dan nyaman untuk makan siang
+FB-00177,ORD-000883,5,Tempat bersih dan nyaman untuk makan siang
+FB-00178,ORD-000887,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00179,ORD-000893,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00180,ORD-000903,5,Harga sebanding dengan porsi
+FB-00181,ORD-000904,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00182,ORD-000908,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00183,ORD-000909,4,Harga sebanding dengan porsi
+FB-00184,ORD-000912,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00185,ORD-000921,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00186,ORD-000927,4,Tempat bersih dan nyaman untuk makan siang
+FB-00187,ORD-000928,5,
+FB-00188,ORD-000929,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00189,ORD-000935,4,Tempat bersih dan nyaman untuk makan siang
+FB-00190,ORD-000938,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00191,ORD-000940,4,Teh talua-nya wangi dan tidak amis
+FB-00192,ORD-000942,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00193,ORD-000944,4,Pelayan ramah dan cepat tanggap
+FB-00194,ORD-000953,5,Harga sebanding dengan porsi
+FB-00195,ORD-000955,5,Teh talua-nya wangi dan tidak amis
+FB-00196,ORD-000956,5,Aroma panggangan arangnya terasa
+FB-00197,ORD-000965,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00198,ORD-000971,5,Promo mahasiswa sangat membantu
+FB-00199,ORD-000981,4,
+FB-00200,ORD-000985,3,Musik terlalu keras
+FB-00201,ORD-000986,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00202,ORD-000991,4,Promo mahasiswa sangat membantu
+FB-00203,ORD-000996,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00204,ORD-000999,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00205,ORD-001002,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00206,ORD-001008,4,Tempat bersih dan nyaman untuk makan siang
+FB-00207,ORD-001024,4,Pelayan ramah dan cepat tanggap
+FB-00208,ORD-001028,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00209,ORD-001031,5,Teh talua-nya wangi dan tidak amis
+FB-00210,ORD-001037,5,Teh talua-nya wangi dan tidak amis
+FB-00211,ORD-001050,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00212,ORD-001051,4,Harga bersahabat untuk mahasiswa
+FB-00213,ORD-001052,5,Aroma panggangan arangnya terasa
+FB-00214,ORD-001061,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00215,ORD-001062,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00216,ORD-001071,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00217,ORD-001074,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00218,ORD-001075,5,Promo mahasiswa sangat membantu
+FB-00219,ORD-001081,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00220,ORD-001085,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00221,ORD-001088,4,Teh talua-nya wangi dan tidak amis
+FB-00222,ORD-001098,4,Promo mahasiswa sangat membantu
+FB-00223,ORD-001100,3,Pesanan jam makan siang terlalu lama
+FB-00224,ORD-001104,4,Promo mahasiswa sangat membantu
+FB-00225,ORD-001111,5,Teh talua-nya wangi dan tidak amis
+FB-00226,ORD-001127,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00227,ORD-001128,5,
+FB-00228,ORD-001139,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00229,ORD-001140,4,Pelayan ramah dan cepat tanggap
+FB-00230,ORD-001144,4,Pelayan ramah dan cepat tanggap
+FB-00231,ORD-001147,4,Aroma panggangan arangnya terasa
+FB-00232,ORD-001148,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00233,ORD-001163,4,Pelayan ramah dan cepat tanggap
+FB-00234,ORD-001168,5,Pelayan ramah dan cepat tanggap
+FB-00235,ORD-001173,4,Aroma panggangan arangnya terasa
+FB-00236,ORD-001181,4,Aroma panggangan arangnya terasa
+FB-00237,ORD-001182,5,Harga sebanding dengan porsi
+FB-00238,ORD-001184,4,Promo mahasiswa sangat membantu
+FB-00239,ORD-001187,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00240,ORD-001189,4,
+FB-00241,ORD-001191,5,Pelayan ramah dan cepat tanggap
+FB-00242,ORD-001195,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00243,ORD-001202,3,Wagyu-nya mahal untuk ukuran fast casual
+FB-00244,ORD-001203,4,Pelayan ramah dan cepat tanggap
+FB-00245,ORD-001206,4,Teh talua-nya wangi dan tidak amis
+FB-00246,ORD-001209,4,Teh talua-nya wangi dan tidak amis
+FB-00247,ORD-001210,4,Teh talua-nya wangi dan tidak amis
+FB-00248,ORD-001211,5,Pelayan ramah dan cepat tanggap
+FB-00249,ORD-001214,4,Tempat bersih dan nyaman untuk makan siang
+FB-00250,ORD-001219,5,Promo mahasiswa sangat membantu
+FB-00251,ORD-001221,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00252,ORD-001228,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00253,ORD-001230,5,Pelayan ramah dan cepat tanggap
+FB-00254,ORD-001232,4,
+FB-00255,ORD-001233,5,Aroma panggangan arangnya terasa
+FB-00256,ORD-001238,4,Promo mahasiswa sangat membantu
+FB-00257,ORD-001252,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00258,ORD-001257,4,Teh talua-nya wangi dan tidak amis
+FB-00259,ORD-001264,4,
+FB-00260,ORD-001268,3,Promo mahasiswa sangat membantu
+FB-00261,ORD-001270,3,Antre panjang dan menunggu hampir 25 menit
+FB-00262,ORD-001273,5,Harga bersahabat untuk mahasiswa
+FB-00263,ORD-001275,5,Pelayan ramah dan cepat tanggap
+FB-00264,ORD-001278,4,Pelayan ramah dan cepat tanggap
+FB-00265,ORD-001286,3,Promo mahasiswa sangat membantu
+FB-00266,ORD-001288,5,Pelayan ramah dan cepat tanggap
+FB-00267,ORD-001291,5,Aroma panggangan arangnya terasa
+FB-00268,ORD-001294,5,
+FB-00269,ORD-001298,4,Harga bersahabat untuk mahasiswa
+FB-00270,ORD-001310,5,Tempat bersih dan nyaman untuk makan siang
+FB-00271,ORD-001315,4,Pelayan ramah dan cepat tanggap
+FB-00272,ORD-001317,5,Promo mahasiswa sangat membantu
+FB-00273,ORD-001319,3,
+FB-00274,ORD-001326,5,
+FB-00275,ORD-001327,5,Harga sebanding dengan porsi
+FB-00276,ORD-001331,5,Tempat bersih dan nyaman untuk makan siang
+FB-00277,ORD-001336,4,
+FB-00278,ORD-001362,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00279,ORD-001366,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00280,ORD-001369,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00281,ORD-001370,4,Harga bersahabat untuk mahasiswa
+FB-00282,ORD-001378,4,Pelayan ramah dan cepat tanggap
+FB-00283,ORD-001381,4,Harga bersahabat untuk mahasiswa
+FB-00284,ORD-001388,4,Aroma panggangan arangnya terasa
+FB-00285,ORD-001399,4,
+FB-00286,ORD-001406,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00287,ORD-001408,5,Tempat bersih dan nyaman untuk makan siang
+FB-00288,ORD-001414,4,Teh talua-nya wangi dan tidak amis
+FB-00289,ORD-001416,4,Tempat bersih dan nyaman untuk makan siang
+FB-00290,ORD-001417,4,Aroma panggangan arangnya terasa
+FB-00291,ORD-001419,5,Aroma panggangan arangnya terasa
+FB-00292,ORD-001430,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00293,ORD-001432,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00294,ORD-001433,4,Tempat bersih dan nyaman untuk makan siang
+FB-00295,ORD-001438,4,Aroma panggangan arangnya terasa
+FB-00296,ORD-001442,5,Teh talua-nya wangi dan tidak amis
+FB-00297,ORD-001447,5,Tempat bersih dan nyaman untuk makan siang
+FB-00298,ORD-001448,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00299,ORD-001456,3,Steak kurang matang dari pesanan
+FB-00300,ORD-001459,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00301,ORD-001460,5,Aroma panggangan arangnya terasa
+FB-00302,ORD-001461,4,
+FB-00303,ORD-001472,4,Harga bersahabat untuk mahasiswa
+FB-00304,ORD-001479,5,Tempat bersih dan nyaman untuk makan siang
+FB-00305,ORD-001482,4,Tempat bersih dan nyaman untuk makan siang
+FB-00306,ORD-001487,5,Tempat bersih dan nyaman untuk makan siang
+FB-00307,ORD-001488,4,Pelayan ramah dan cepat tanggap
+FB-00308,ORD-001489,5,Teh talua-nya wangi dan tidak amis
+FB-00309,ORD-001491,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00310,ORD-001492,5,Harga sebanding dengan porsi
+FB-00311,ORD-001493,5,Tempat bersih dan nyaman untuk makan siang
+FB-00312,ORD-001494,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00313,ORD-001495,3,Nomor antrean sempat terlewat
+FB-00314,ORD-001499,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00315,ORD-001502,3,Promo mahasiswa sangat membantu
+FB-00316,ORD-001518,3,Musik terlalu keras
+FB-00317,ORD-001521,5,Teh talua-nya wangi dan tidak amis
+FB-00318,ORD-001522,4,Tempat bersih dan nyaman untuk makan siang
+FB-00319,ORD-001523,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00320,ORD-001530,4,Promo mahasiswa sangat membantu
+FB-00321,ORD-001531,4,Tempat bersih dan nyaman untuk makan siang
+FB-00322,ORD-001537,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00323,ORD-001542,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00324,ORD-001543,4,Harga bersahabat untuk mahasiswa
+FB-00325,ORD-001548,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00326,ORD-001557,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00327,ORD-001559,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00328,ORD-001561,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00329,ORD-001569,3,Rice bowl datang sudah agak dingin
+FB-00330,ORD-001571,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00331,ORD-001573,4,Harga sebanding dengan porsi
+FB-00332,ORD-001579,5,Aroma panggangan arangnya terasa
+FB-00333,ORD-001599,5,Aroma panggangan arangnya terasa
+FB-00334,ORD-001601,5,Promo mahasiswa sangat membantu
+FB-00335,ORD-001603,4,Aroma panggangan arangnya terasa
+FB-00336,ORD-001604,4,Teh talua-nya wangi dan tidak amis
+FB-00337,ORD-001605,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00338,ORD-001609,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00339,ORD-001613,4,Teh talua-nya wangi dan tidak amis
+FB-00340,ORD-001624,4,Harga sebanding dengan porsi
+FB-00341,ORD-001625,4,Aroma panggangan arangnya terasa
+FB-00342,ORD-001629,5,Pelayan ramah dan cepat tanggap
+FB-00343,ORD-001631,4,Harga sebanding dengan porsi
+FB-00344,ORD-001634,5,Harga sebanding dengan porsi
+FB-00345,ORD-001637,3,Wagyu-nya mahal untuk ukuran fast casual
+FB-00346,ORD-001650,4,Tempat bersih dan nyaman untuk makan siang
+FB-00347,ORD-001651,4,Harga bersahabat untuk mahasiswa
+FB-00348,ORD-001671,4,Teh talua-nya wangi dan tidak amis
+FB-00349,ORD-001675,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00350,ORD-001677,5,Harga bersahabat untuk mahasiswa
+FB-00351,ORD-001678,4,Teh talua-nya wangi dan tidak amis
+FB-00352,ORD-001680,3,Antre panjang dan menunggu hampir 25 menit
+FB-00353,ORD-001686,5,
+FB-00354,ORD-001687,5,Harga sebanding dengan porsi
+FB-00355,ORD-001693,4,Promo mahasiswa sangat membantu
+FB-00356,ORD-001701,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00357,ORD-001702,5,
+FB-00358,ORD-001704,5,Aroma panggangan arangnya terasa
+FB-00359,ORD-001705,3,Antre panjang dan menunggu hampir 25 menit
+FB-00360,ORD-001707,5,Aroma panggangan arangnya terasa
+FB-00361,ORD-001710,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00362,ORD-001712,5,Promo mahasiswa sangat membantu
+FB-00363,ORD-001722,5,Harga bersahabat untuk mahasiswa
+FB-00364,ORD-001726,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00365,ORD-001728,4,Tempat bersih dan nyaman untuk makan siang
+FB-00366,ORD-001730,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00367,ORD-001739,2,Rice bowl datang sudah agak dingin
+FB-00368,ORD-001741,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00369,ORD-001749,3,Steak kurang matang dari pesanan
+FB-00370,ORD-001771,3,
+FB-00371,ORD-001776,5,Pelayan ramah dan cepat tanggap
+FB-00372,ORD-001779,3,Dapur kewalahan saat ramai
+FB-00373,ORD-001780,5,
+FB-00374,ORD-001786,4,Promo mahasiswa sangat membantu
+FB-00375,ORD-001791,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00376,ORD-001793,4,Harga bersahabat untuk mahasiswa
+FB-00377,ORD-001794,4,
+FB-00378,ORD-001803,5,Promo mahasiswa sangat membantu
+FB-00379,ORD-001810,5,Promo mahasiswa sangat membantu
+FB-00380,ORD-001819,5,Harga sebanding dengan porsi
+FB-00381,ORD-001825,4,Teh talua-nya wangi dan tidak amis
+FB-00382,ORD-001826,4,Harga sebanding dengan porsi
+FB-00383,ORD-001828,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00384,ORD-001829,4,Promo mahasiswa sangat membantu
+FB-00385,ORD-001832,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00386,ORD-001833,4,Teh talua-nya wangi dan tidak amis
+FB-00387,ORD-001844,4,Harga bersahabat untuk mahasiswa
+FB-00388,ORD-001847,4,Harga sebanding dengan porsi
+FB-00389,ORD-001850,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00390,ORD-001854,5,Harga sebanding dengan porsi
+FB-00391,ORD-001856,5,Harga bersahabat untuk mahasiswa
+FB-00392,ORD-001864,5,Harga bersahabat untuk mahasiswa
+FB-00393,ORD-001869,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00394,ORD-001874,5,Teh talua-nya wangi dan tidak amis
+FB-00395,ORD-001878,3,Steak kurang matang dari pesanan
+FB-00396,ORD-001885,4,Pelayan ramah dan cepat tanggap
+FB-00397,ORD-001886,5,Harga bersahabat untuk mahasiswa
+FB-00398,ORD-001895,5,Tempat bersih dan nyaman untuk makan siang
+FB-00399,ORD-001897,4,Pelayan ramah dan cepat tanggap
+FB-00400,ORD-001915,5,Teh talua-nya wangi dan tidak amis
+FB-00401,ORD-001916,3,Nomor antrean sempat terlewat
+FB-00402,ORD-001918,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00403,ORD-001921,4,Promo mahasiswa sangat membantu
+FB-00404,ORD-001931,4,Aroma panggangan arangnya terasa
+FB-00405,ORD-001934,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00406,ORD-001937,5,Promo mahasiswa sangat membantu
+FB-00407,ORD-001938,4,Harga bersahabat untuk mahasiswa
+FB-00408,ORD-001939,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00409,ORD-001945,4,Pelayan ramah dan cepat tanggap
+FB-00410,ORD-001956,5,Harga sebanding dengan porsi
+FB-00411,ORD-001960,4,Pelayan ramah dan cepat tanggap
+FB-00412,ORD-001969,5,
+FB-00413,ORD-001970,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00414,ORD-001974,3,
+FB-00415,ORD-001976,2,Meja kurang bersih
+FB-00416,ORD-001977,5,Tempat bersih dan nyaman untuk makan siang
+FB-00417,ORD-001978,4,Promo mahasiswa sangat membantu
+FB-00418,ORD-001982,4,Aroma panggangan arangnya terasa
+FB-00419,ORD-001983,3,Harga sebanding dengan porsi
+FB-00420,ORD-001993,4,Promo mahasiswa sangat membantu
+FB-00421,ORD-001994,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00422,ORD-001996,3,Antre panjang dan menunggu hampir 25 menit
+FB-00423,ORD-001998,3,Promo mahasiswa sangat membantu
+FB-00424,ORD-002002,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00425,ORD-002010,5,
+FB-00426,ORD-002011,5,
+FB-00427,ORD-002015,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00428,ORD-002016,5,Harga sebanding dengan porsi
+FB-00429,ORD-002019,4,Pelayan ramah dan cepat tanggap
+FB-00430,ORD-002022,5,Aroma panggangan arangnya terasa
+FB-00431,ORD-002031,5,Teh talua-nya wangi dan tidak amis
+FB-00432,ORD-002033,4,Tempat bersih dan nyaman untuk makan siang
+FB-00433,ORD-002034,5,Harga sebanding dengan porsi
+FB-00434,ORD-002036,4,Aroma panggangan arangnya terasa
+FB-00435,ORD-002045,5,
+FB-00436,ORD-002046,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00437,ORD-002047,5,Harga bersahabat untuk mahasiswa
+FB-00438,ORD-002048,5,
+FB-00439,ORD-002050,5,Tempat bersih dan nyaman untuk makan siang
+FB-00440,ORD-002051,4,Promo mahasiswa sangat membantu
+FB-00441,ORD-002063,4,Promo mahasiswa sangat membantu
+FB-00442,ORD-002073,4,Pelayan ramah dan cepat tanggap
+FB-00443,ORD-002077,5,Harga bersahabat untuk mahasiswa
+FB-00444,ORD-002089,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00445,ORD-002095,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00446,ORD-002101,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00447,ORD-002103,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00448,ORD-002115,4,Aroma panggangan arangnya terasa
+FB-00449,ORD-002120,4,Teh talua-nya wangi dan tidak amis
+FB-00450,ORD-002121,4,
+FB-00451,ORD-002128,5,Teh talua-nya wangi dan tidak amis
+FB-00452,ORD-002132,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00453,ORD-002141,4,Pelayan ramah dan cepat tanggap
+FB-00454,ORD-002143,4,Pelayan ramah dan cepat tanggap
+FB-00455,ORD-002148,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00456,ORD-002153,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00457,ORD-002161,3,Promo mahasiswa sangat membantu
+FB-00458,ORD-002168,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00459,ORD-002169,4,Promo mahasiswa sangat membantu
+FB-00460,ORD-002174,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00461,ORD-002178,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00462,ORD-002180,3,Musik terlalu keras
+FB-00463,ORD-002182,5,Promo mahasiswa sangat membantu
+FB-00464,ORD-002184,4,Harga bersahabat untuk mahasiswa
+FB-00465,ORD-002191,3,
+FB-00466,ORD-002200,4,Pelayan ramah dan cepat tanggap
+FB-00467,ORD-002207,5,Teh talua-nya wangi dan tidak amis
+FB-00468,ORD-002210,5,Harga sebanding dengan porsi
+FB-00469,ORD-002211,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00470,ORD-002213,5,Promo mahasiswa sangat membantu
+FB-00471,ORD-002215,5,Teh talua-nya wangi dan tidak amis
+FB-00472,ORD-002225,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00473,ORD-002226,5,Teh talua-nya wangi dan tidak amis
+FB-00474,ORD-002229,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00475,ORD-002230,5,Tempat bersih dan nyaman untuk makan siang
+FB-00476,ORD-002231,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00477,ORD-002233,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00478,ORD-002237,4,Aroma panggangan arangnya terasa
+FB-00479,ORD-002247,4,Promo mahasiswa sangat membantu
+FB-00480,ORD-002260,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00481,ORD-002262,4,Pelayan ramah dan cepat tanggap
+FB-00482,ORD-002263,4,Harga sebanding dengan porsi
+FB-00483,ORD-002269,4,Pelayan ramah dan cepat tanggap
+FB-00484,ORD-002277,4,Tempat bersih dan nyaman untuk makan siang
+FB-00485,ORD-002288,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00486,ORD-002290,3,Dapur kewalahan saat ramai
+FB-00487,ORD-002299,4,Promo mahasiswa sangat membantu
+FB-00488,ORD-002300,4,Pelayan ramah dan cepat tanggap
+FB-00489,ORD-002305,5,Pelayan ramah dan cepat tanggap
+FB-00490,ORD-002310,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00491,ORD-002315,4,Pelayan ramah dan cepat tanggap
+FB-00492,ORD-002316,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00493,ORD-002325,4,
+FB-00494,ORD-002334,3,Rice bowl datang sudah agak dingin
+FB-00495,ORD-002340,4,Tempat bersih dan nyaman untuk makan siang
+FB-00496,ORD-002341,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00497,ORD-002346,5,Pelayan ramah dan cepat tanggap
+FB-00498,ORD-002351,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00499,ORD-002352,4,Aroma panggangan arangnya terasa
+FB-00500,ORD-002353,4,Aroma panggangan arangnya terasa
+FB-00501,ORD-002361,4,
+FB-00502,ORD-002362,4,
+FB-00503,ORD-002365,5,Promo mahasiswa sangat membantu
+FB-00504,ORD-002374,4,Harga bersahabat untuk mahasiswa
+FB-00505,ORD-002379,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00506,ORD-002380,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00507,ORD-002384,5,Harga sebanding dengan porsi
+FB-00508,ORD-002395,5,Promo mahasiswa sangat membantu
+FB-00509,ORD-002398,4,
+FB-00510,ORD-002399,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00511,ORD-002400,4,Aroma panggangan arangnya terasa
+FB-00512,ORD-002403,5,Harga sebanding dengan porsi
+FB-00513,ORD-002405,3,Rice bowl datang sudah agak dingin
+FB-00514,ORD-002407,4,Promo mahasiswa sangat membantu
+FB-00515,ORD-002414,4,Tempat bersih dan nyaman untuk makan siang
+FB-00516,ORD-002418,4,Harga bersahabat untuk mahasiswa
+FB-00517,ORD-002421,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00518,ORD-002434,4,Promo mahasiswa sangat membantu
+FB-00519,ORD-002437,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00520,ORD-002439,5,Aroma panggangan arangnya terasa
+FB-00521,ORD-002440,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00522,ORD-002442,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00523,ORD-002447,5,
+FB-00524,ORD-002448,4,Aroma panggangan arangnya terasa
+FB-00525,ORD-002474,5,Tempat bersih dan nyaman untuk makan siang
+FB-00526,ORD-002475,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00527,ORD-002480,4,Pelayan ramah dan cepat tanggap
+FB-00528,ORD-002501,4,Aroma panggangan arangnya terasa
+FB-00529,ORD-002504,5,Teh talua-nya wangi dan tidak amis
+FB-00530,ORD-002505,4,Aroma panggangan arangnya terasa
+FB-00531,ORD-002507,5,Pelayan ramah dan cepat tanggap
+FB-00532,ORD-002508,4,
+FB-00533,ORD-002511,5,Harga sebanding dengan porsi
+FB-00534,ORD-002517,4,
+FB-00535,ORD-002522,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00536,ORD-002523,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00537,ORD-002526,5,Harga bersahabat untuk mahasiswa
+FB-00538,ORD-002537,4,Promo mahasiswa sangat membantu
+FB-00539,ORD-002540,5,Promo mahasiswa sangat membantu
+FB-00540,ORD-002545,4,Tempat bersih dan nyaman untuk makan siang
+FB-00541,ORD-002561,4,
+FB-00542,ORD-002587,3,Dapur kewalahan saat ramai
+FB-00543,ORD-002591,4,Aroma panggangan arangnya terasa
+FB-00544,ORD-002593,5,Teh talua-nya wangi dan tidak amis
+FB-00545,ORD-002595,5,Harga sebanding dengan porsi
+FB-00546,ORD-002598,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00547,ORD-002600,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00548,ORD-002601,5,Promo mahasiswa sangat membantu
+FB-00549,ORD-002604,4,Harga sebanding dengan porsi
+FB-00550,ORD-002605,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00551,ORD-002608,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00552,ORD-002627,5,Promo mahasiswa sangat membantu
+FB-00553,ORD-002629,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00554,ORD-002649,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00555,ORD-002650,4,Harga sebanding dengan porsi
+FB-00556,ORD-002659,5,Aroma panggangan arangnya terasa
+FB-00557,ORD-002660,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00558,ORD-002667,5,Promo mahasiswa sangat membantu
+FB-00559,ORD-002671,4,Promo mahasiswa sangat membantu
+FB-00560,ORD-002673,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00561,ORD-002682,3,Musik terlalu keras
+FB-00562,ORD-002685,4,Harga bersahabat untuk mahasiswa
+FB-00563,ORD-002688,5,Promo mahasiswa sangat membantu
+FB-00564,ORD-002691,4,Promo mahasiswa sangat membantu
+FB-00565,ORD-002693,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00566,ORD-002697,4,Harga bersahabat untuk mahasiswa
+FB-00567,ORD-002705,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00568,ORD-002708,4,
+FB-00569,ORD-002722,4,Teh talua-nya wangi dan tidak amis
+FB-00570,ORD-002733,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00571,ORD-002734,4,Pelayan ramah dan cepat tanggap
+FB-00572,ORD-002736,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00573,ORD-002737,4,Harga bersahabat untuk mahasiswa
+FB-00574,ORD-002739,4,Harga sebanding dengan porsi
+FB-00575,ORD-002741,4,Teh talua-nya wangi dan tidak amis
+FB-00576,ORD-002745,3,Parkir agak sulit
+FB-00577,ORD-002750,4,Tempat bersih dan nyaman untuk makan siang
+FB-00578,ORD-002751,4,Promo mahasiswa sangat membantu
+FB-00579,ORD-002764,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00580,ORD-002766,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00581,ORD-002768,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00582,ORD-002776,4,Tempat bersih dan nyaman untuk makan siang
+FB-00583,ORD-002777,4,Promo mahasiswa sangat membantu
+FB-00584,ORD-002785,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00585,ORD-002790,4,Pelayan ramah dan cepat tanggap
+FB-00586,ORD-002792,5,Pelayan ramah dan cepat tanggap
+FB-00587,ORD-002795,4,Tempat bersih dan nyaman untuk makan siang
+FB-00588,ORD-002796,3,Promo mahasiswa sangat membantu
+FB-00589,ORD-002797,4,Pelayan ramah dan cepat tanggap
+FB-00590,ORD-002805,5,Tempat bersih dan nyaman untuk makan siang
+FB-00591,ORD-002807,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00592,ORD-002810,3,Meja kurang bersih
+FB-00593,ORD-002811,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00594,ORD-002813,4,Promo mahasiswa sangat membantu
+FB-00595,ORD-002819,5,Teh talua-nya wangi dan tidak amis
+FB-00596,ORD-002820,5,
+FB-00597,ORD-002828,4,Teh talua-nya wangi dan tidak amis
+FB-00598,ORD-002840,5,Promo mahasiswa sangat membantu
+FB-00599,ORD-002841,3,Dapur kewalahan saat ramai
+FB-00600,ORD-002848,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00601,ORD-002852,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00602,ORD-002855,4,Harga bersahabat untuk mahasiswa
+FB-00603,ORD-002859,3,Pesanan jam makan siang terlalu lama
+FB-00604,ORD-002861,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00605,ORD-002862,5,Tempat bersih dan nyaman untuk makan siang
+FB-00606,ORD-002864,5,Promo mahasiswa sangat membantu
+FB-00607,ORD-002876,5,Teh talua-nya wangi dan tidak amis
+FB-00608,ORD-002882,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00609,ORD-002884,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00610,ORD-002890,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00611,ORD-002896,5,Aroma panggangan arangnya terasa
+FB-00612,ORD-002909,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00613,ORD-002913,4,Teh talua-nya wangi dan tidak amis
+FB-00614,ORD-002915,4,Tempat bersih dan nyaman untuk makan siang
+FB-00615,ORD-002916,5,
+FB-00616,ORD-002917,5,Tempat bersih dan nyaman untuk makan siang
+FB-00617,ORD-002925,5,Harga bersahabat untuk mahasiswa
+FB-00618,ORD-002927,5,Harga bersahabat untuk mahasiswa
+FB-00619,ORD-002932,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00620,ORD-002937,5,Tempat bersih dan nyaman untuk makan siang
+FB-00621,ORD-002944,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00622,ORD-002949,5,Harga sebanding dengan porsi
+FB-00623,ORD-002952,4,Harga sebanding dengan porsi
+FB-00624,ORD-002953,4,Pelayan ramah dan cepat tanggap
+FB-00625,ORD-002961,5,Teh talua-nya wangi dan tidak amis
+FB-00626,ORD-002962,5,Promo mahasiswa sangat membantu
+FB-00627,ORD-002966,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00628,ORD-002968,4,
+FB-00629,ORD-002971,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00630,ORD-002972,4,
+FB-00631,ORD-002978,5,Harga bersahabat untuk mahasiswa
+FB-00632,ORD-002982,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00633,ORD-002983,4,Teh talua-nya wangi dan tidak amis
+FB-00634,ORD-002985,4,Promo mahasiswa sangat membantu
+FB-00635,ORD-002991,5,Promo mahasiswa sangat membantu
+FB-00636,ORD-002992,4,
+FB-00637,ORD-002993,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00638,ORD-002996,4,Teh talua-nya wangi dan tidak amis
+FB-00639,ORD-002997,5,Tempat bersih dan nyaman untuk makan siang
+FB-00640,ORD-002999,3,Rice bowl datang sudah agak dingin
+FB-00641,ORD-003001,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00642,ORD-003002,4,Teh talua-nya wangi dan tidak amis
+FB-00643,ORD-003007,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00644,ORD-003019,5,Promo mahasiswa sangat membantu
+FB-00645,ORD-003020,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00646,ORD-003022,3,Antre panjang dan menunggu hampir 25 menit
+FB-00647,ORD-003029,5,Tempat bersih dan nyaman untuk makan siang
+FB-00648,ORD-003032,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00649,ORD-003033,4,Tempat bersih dan nyaman untuk makan siang
+FB-00650,ORD-003034,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00651,ORD-003039,3,Parkir agak sulit
+FB-00652,ORD-003045,4,Pelayan ramah dan cepat tanggap
+FB-00653,ORD-003051,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00654,ORD-003053,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00655,ORD-003060,5,
+FB-00656,ORD-003079,5,Aroma panggangan arangnya terasa
+FB-00657,ORD-003081,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00658,ORD-003084,4,Aroma panggangan arangnya terasa
+FB-00659,ORD-003087,5,Harga sebanding dengan porsi
+FB-00660,ORD-003094,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00661,ORD-003097,4,Harga bersahabat untuk mahasiswa
+FB-00662,ORD-003101,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00663,ORD-003103,4,Teh talua-nya wangi dan tidak amis
+FB-00664,ORD-003104,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00665,ORD-003108,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00666,ORD-003109,4,Tempat bersih dan nyaman untuk makan siang
+FB-00667,ORD-003119,4,Teh talua-nya wangi dan tidak amis
+FB-00668,ORD-003135,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00669,ORD-003137,5,Harga sebanding dengan porsi
+FB-00670,ORD-003145,4,Harga sebanding dengan porsi
+FB-00671,ORD-003146,5,Pelayan ramah dan cepat tanggap
+FB-00672,ORD-003147,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00673,ORD-003151,5,Harga bersahabat untuk mahasiswa
+FB-00674,ORD-003152,4,Harga bersahabat untuk mahasiswa
+FB-00675,ORD-003155,5,
+FB-00676,ORD-003163,3,Steak kurang matang dari pesanan
+FB-00677,ORD-003166,4,Aroma panggangan arangnya terasa
+FB-00678,ORD-003167,4,Teh talua-nya wangi dan tidak amis
+FB-00679,ORD-003168,4,Pelayan ramah dan cepat tanggap
+FB-00680,ORD-003170,5,Teh talua-nya wangi dan tidak amis
+FB-00681,ORD-003180,5,Teh talua-nya wangi dan tidak amis
+FB-00682,ORD-003183,3,Antre panjang dan menunggu hampir 25 menit
+FB-00683,ORD-003187,4,
+FB-00684,ORD-003188,5,Harga sebanding dengan porsi
+FB-00685,ORD-003190,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00686,ORD-003200,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00687,ORD-003201,4,Tempat bersih dan nyaman untuk makan siang
+FB-00688,ORD-003202,5,Aroma panggangan arangnya terasa
+FB-00689,ORD-003203,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00690,ORD-003216,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00691,ORD-003219,5,Harga bersahabat untuk mahasiswa
+FB-00692,ORD-003220,5,Harga bersahabat untuk mahasiswa
+FB-00693,ORD-003222,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00694,ORD-003224,5,Pelayan ramah dan cepat tanggap
+FB-00695,ORD-003226,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00696,ORD-003231,5,Aroma panggangan arangnya terasa
+FB-00697,ORD-003232,4,Harga sebanding dengan porsi
+FB-00698,ORD-003243,4,Harga bersahabat untuk mahasiswa
+FB-00699,ORD-003245,5,Teh talua-nya wangi dan tidak amis
+FB-00700,ORD-003264,5,Teh talua-nya wangi dan tidak amis
+FB-00701,ORD-003266,4,Harga bersahabat untuk mahasiswa
+FB-00702,ORD-003268,4,Promo mahasiswa sangat membantu
+FB-00703,ORD-003270,4,Teh talua-nya wangi dan tidak amis
+FB-00704,ORD-003271,3,Nomor antrean sempat terlewat
+FB-00705,ORD-003275,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00706,ORD-003277,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00707,ORD-003283,4,Aroma panggangan arangnya terasa
+FB-00708,ORD-003284,5,Harga sebanding dengan porsi
+FB-00709,ORD-003289,4,
+FB-00710,ORD-003292,4,Harga sebanding dengan porsi
+FB-00711,ORD-003294,5,Harga bersahabat untuk mahasiswa
+FB-00712,ORD-003301,5,
+FB-00713,ORD-003303,4,Harga sebanding dengan porsi
+FB-00714,ORD-003304,5,Aroma panggangan arangnya terasa
+FB-00715,ORD-003307,3,Dapur kewalahan saat ramai
+FB-00716,ORD-003308,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00717,ORD-003312,4,
+FB-00718,ORD-003318,5,Pelayan ramah dan cepat tanggap
+FB-00719,ORD-003320,5,Aroma panggangan arangnya terasa
+FB-00720,ORD-003327,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00721,ORD-003329,5,Teh talua-nya wangi dan tidak amis
+FB-00722,ORD-003333,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00723,ORD-003343,4,Tempat bersih dan nyaman untuk makan siang
+FB-00724,ORD-003344,5,Promo mahasiswa sangat membantu
+FB-00725,ORD-003361,4,Aroma panggangan arangnya terasa
+FB-00726,ORD-003363,4,Pelayan ramah dan cepat tanggap
+FB-00727,ORD-003364,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00728,ORD-003372,4,Tempat bersih dan nyaman untuk makan siang
+FB-00729,ORD-003373,4,Harga bersahabat untuk mahasiswa
+FB-00730,ORD-003382,5,Aroma panggangan arangnya terasa
+FB-00731,ORD-003383,4,Harga sebanding dengan porsi
+FB-00732,ORD-003384,4,Aroma panggangan arangnya terasa
+FB-00733,ORD-003388,4,Harga bersahabat untuk mahasiswa
+FB-00734,ORD-003389,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00735,ORD-003390,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00736,ORD-003395,4,Harga sebanding dengan porsi
+FB-00737,ORD-003401,5,Pelayan ramah dan cepat tanggap
+FB-00738,ORD-003404,5,
+FB-00739,ORD-003411,5,Aroma panggangan arangnya terasa
+FB-00740,ORD-003412,5,Tempat bersih dan nyaman untuk makan siang
+FB-00741,ORD-003437,5,Tempat bersih dan nyaman untuk makan siang
+FB-00742,ORD-003438,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00743,ORD-003439,5,Aroma panggangan arangnya terasa
+FB-00744,ORD-003445,3,Steak kurang matang dari pesanan
+FB-00745,ORD-003448,4,Harga bersahabat untuk mahasiswa
+FB-00746,ORD-003450,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00747,ORD-003452,3,Dapur kewalahan saat ramai
+FB-00748,ORD-003463,4,Promo mahasiswa sangat membantu
+FB-00749,ORD-003477,3,Pesanan jam makan siang terlalu lama
+FB-00750,ORD-003482,5,Tempat bersih dan nyaman untuk makan siang
+FB-00751,ORD-003496,5,Harga sebanding dengan porsi
+FB-00752,ORD-003501,3,Harga sebanding dengan porsi
+FB-00753,ORD-003516,4,
+FB-00754,ORD-003517,4,Tempat bersih dan nyaman untuk makan siang
+FB-00755,ORD-003520,4,
+FB-00756,ORD-003524,4,Harga sebanding dengan porsi
+FB-00757,ORD-003526,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00758,ORD-003529,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00759,ORD-003535,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00760,ORD-003539,5,Teh talua-nya wangi dan tidak amis
+FB-00761,ORD-003540,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00762,ORD-003544,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00763,ORD-003546,4,Pelayan ramah dan cepat tanggap
+FB-00764,ORD-003548,3,
+FB-00765,ORD-003551,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00766,ORD-003552,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00767,ORD-003557,4,Tempat bersih dan nyaman untuk makan siang
+FB-00768,ORD-003562,5,Aroma panggangan arangnya terasa
+FB-00769,ORD-003566,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00770,ORD-003577,4,Tempat bersih dan nyaman untuk makan siang
+FB-00771,ORD-003588,4,Aroma panggangan arangnya terasa
+FB-00772,ORD-003591,5,Pelayan ramah dan cepat tanggap
+FB-00773,ORD-003592,4,Aroma panggangan arangnya terasa
+FB-00774,ORD-003604,5,Teh talua-nya wangi dan tidak amis
+FB-00775,ORD-003605,5,Harga sebanding dengan porsi
+FB-00776,ORD-003609,5,Harga sebanding dengan porsi
+FB-00777,ORD-003614,4,Aroma panggangan arangnya terasa
+FB-00778,ORD-003616,4,Harga sebanding dengan porsi
+FB-00779,ORD-003622,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00780,ORD-003626,3,Wagyu-nya mahal untuk ukuran fast casual
+FB-00781,ORD-003629,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00782,ORD-003630,4,Harga sebanding dengan porsi
+FB-00783,ORD-003633,4,Pelayan ramah dan cepat tanggap
+FB-00784,ORD-003637,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00785,ORD-003644,4,Aroma panggangan arangnya terasa
+FB-00786,ORD-003647,3,Parkir agak sulit
+FB-00787,ORD-003653,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00788,ORD-003660,5,Tempat bersih dan nyaman untuk makan siang
+FB-00789,ORD-003662,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00790,ORD-003664,3,Steak kurang matang dari pesanan
+FB-00791,ORD-003672,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00792,ORD-003677,5,Harga sebanding dengan porsi
+FB-00793,ORD-003683,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00794,ORD-003688,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00795,ORD-003689,4,Promo mahasiswa sangat membantu
+FB-00796,ORD-003696,3,Meja kurang bersih
+FB-00797,ORD-003700,3,Musik terlalu keras
+FB-00798,ORD-003702,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00799,ORD-003707,4,Aroma panggangan arangnya terasa
+FB-00800,ORD-003708,4,Harga sebanding dengan porsi
+FB-00801,ORD-003711,3,Parkir agak sulit
+FB-00802,ORD-003713,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00803,ORD-003719,5,Harga sebanding dengan porsi
+FB-00804,ORD-003723,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00805,ORD-003725,4,Teh talua-nya wangi dan tidak amis
+FB-00806,ORD-003726,5,Tempat bersih dan nyaman untuk makan siang
+FB-00807,ORD-003728,3,Dapur kewalahan saat ramai
+FB-00808,ORD-003730,4,Aroma panggangan arangnya terasa
+FB-00809,ORD-003742,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00810,ORD-003743,3,Wagyu-nya mahal untuk ukuran fast casual
+FB-00811,ORD-003747,4,Pelayan ramah dan cepat tanggap
+FB-00812,ORD-003751,4,Teh talua-nya wangi dan tidak amis
+FB-00813,ORD-003764,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00814,ORD-003765,5,Tempat bersih dan nyaman untuk makan siang
+FB-00815,ORD-003772,4,Pelayan ramah dan cepat tanggap
+FB-00816,ORD-003782,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00817,ORD-003783,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00818,ORD-003787,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00819,ORD-003789,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00820,ORD-003790,3,Wagyu-nya mahal untuk ukuran fast casual
+FB-00821,ORD-003793,3,Meja kurang bersih
+FB-00822,ORD-003794,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00823,ORD-003797,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00824,ORD-003809,4,Harga sebanding dengan porsi
+FB-00825,ORD-003813,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00826,ORD-003831,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00827,ORD-003832,5,Aroma panggangan arangnya terasa
+FB-00828,ORD-003841,5,Tempat bersih dan nyaman untuk makan siang
+FB-00829,ORD-003850,5,Aroma panggangan arangnya terasa
+FB-00830,ORD-003858,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00831,ORD-003861,5,Harga sebanding dengan porsi
+FB-00832,ORD-003863,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00833,ORD-003872,4,Aroma panggangan arangnya terasa
+FB-00834,ORD-003874,4,Aroma panggangan arangnya terasa
+FB-00835,ORD-003875,4,Promo mahasiswa sangat membantu
+FB-00836,ORD-003876,4,Pelayan ramah dan cepat tanggap
+FB-00837,ORD-003880,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00838,ORD-003883,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00839,ORD-003890,5,Harga bersahabat untuk mahasiswa
+FB-00840,ORD-003896,5,
+FB-00841,ORD-003901,4,Harga bersahabat untuk mahasiswa
+FB-00842,ORD-003902,4,Promo mahasiswa sangat membantu
+FB-00843,ORD-003904,3,Harga sebanding dengan porsi
+FB-00844,ORD-003910,4,Pelayan ramah dan cepat tanggap
+FB-00845,ORD-003922,3,Steak kurang matang dari pesanan
+FB-00846,ORD-003931,4,Promo mahasiswa sangat membantu
+FB-00847,ORD-003933,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00848,ORD-003934,5,Promo mahasiswa sangat membantu
+FB-00849,ORD-003946,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00850,ORD-003952,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00851,ORD-003957,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00852,ORD-003959,4,Pelayan ramah dan cepat tanggap
+FB-00853,ORD-003961,3,
+FB-00854,ORD-003968,4,Harga sebanding dengan porsi
+FB-00855,ORD-003971,4,Teh talua-nya wangi dan tidak amis
+FB-00856,ORD-003972,3,Dapur kewalahan saat ramai
+FB-00857,ORD-003978,4,Aroma panggangan arangnya terasa
+FB-00858,ORD-003989,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00859,ORD-003993,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00860,ORD-003994,5,Harga bersahabat untuk mahasiswa
+FB-00861,ORD-003997,4,Teh talua-nya wangi dan tidak amis
+FB-00862,ORD-004005,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00863,ORD-004007,5,Teh talua-nya wangi dan tidak amis
+FB-00864,ORD-004015,5,
+FB-00865,ORD-004018,4,Promo mahasiswa sangat membantu
+FB-00866,ORD-004021,5,Harga sebanding dengan porsi
+FB-00867,ORD-004023,4,Promo mahasiswa sangat membantu
+FB-00868,ORD-004027,4,Promo mahasiswa sangat membantu
+FB-00869,ORD-004028,4,
+FB-00870,ORD-004029,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00871,ORD-004032,4,Tempat bersih dan nyaman untuk makan siang
+FB-00872,ORD-004033,5,Harga sebanding dengan porsi
+FB-00873,ORD-004034,5,
+FB-00874,ORD-004038,5,Tempat bersih dan nyaman untuk makan siang
+FB-00875,ORD-004044,3,Pesanan jam makan siang terlalu lama
+FB-00876,ORD-004045,4,Teh talua-nya wangi dan tidak amis
+FB-00877,ORD-004052,3,Meja kurang bersih
+FB-00878,ORD-004060,4,Harga sebanding dengan porsi
+FB-00879,ORD-004065,4,
+FB-00880,ORD-004068,3,Parkir agak sulit
+FB-00881,ORD-004070,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00882,ORD-004071,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00883,ORD-004085,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00884,ORD-004088,5,Promo mahasiswa sangat membantu
+FB-00885,ORD-004095,4,Pelayan ramah dan cepat tanggap
+FB-00886,ORD-004097,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00887,ORD-004104,5,Tempat bersih dan nyaman untuk makan siang
+FB-00888,ORD-004109,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00889,ORD-004110,4,Promo mahasiswa sangat membantu
+FB-00890,ORD-004123,4,Harga sebanding dengan porsi
+FB-00891,ORD-004127,4,Pelayan ramah dan cepat tanggap
+FB-00892,ORD-004128,4,Harga bersahabat untuk mahasiswa
+FB-00893,ORD-004129,4,
+FB-00894,ORD-004139,4,
+FB-00895,ORD-004140,4,Aroma panggangan arangnya terasa
+FB-00896,ORD-004141,4,Tempat bersih dan nyaman untuk makan siang
+FB-00897,ORD-004142,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00898,ORD-004146,5,Aroma panggangan arangnya terasa
+FB-00899,ORD-004151,4,Pelayan ramah dan cepat tanggap
+FB-00900,ORD-004156,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00901,ORD-004157,4,
+FB-00902,ORD-004159,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00903,ORD-004160,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00904,ORD-004166,4,Pelayan ramah dan cepat tanggap
+FB-00905,ORD-004168,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00906,ORD-004173,5,Harga bersahabat untuk mahasiswa
+FB-00907,ORD-004180,4,Pelayan ramah dan cepat tanggap
+FB-00908,ORD-004182,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00909,ORD-004186,4,Tempat bersih dan nyaman untuk makan siang
+FB-00910,ORD-004190,4,Rice bowl cepat disajikan dan porsinya pas
+FB-00911,ORD-004192,5,Harga bersahabat untuk mahasiswa
+FB-00912,ORD-004204,4,Teh talua-nya wangi dan tidak amis
+FB-00913,ORD-004209,5,Tempat bersih dan nyaman untuk makan siang
+FB-00914,ORD-004217,4,Aroma panggangan arangnya terasa
+FB-00915,ORD-004218,4,
+FB-00916,ORD-004221,4,Tempat bersih dan nyaman untuk makan siang
+FB-00917,ORD-004225,3,
+FB-00918,ORD-004226,4,Harga bersahabat untuk mahasiswa
+FB-00919,ORD-004227,5,Aroma panggangan arangnya terasa
+FB-00920,ORD-004230,3,Steak kurang matang dari pesanan
+FB-00921,ORD-004237,4,Pelayan ramah dan cepat tanggap
+FB-00922,ORD-004244,4,Harga bersahabat untuk mahasiswa
+FB-00923,ORD-004247,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00924,ORD-004257,4,Pelayan ramah dan cepat tanggap
+FB-00925,ORD-004261,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00926,ORD-004264,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00927,ORD-004271,3,Wagyu-nya mahal untuk ukuran fast casual
+FB-00928,ORD-004273,4,Pelayan ramah dan cepat tanggap
+FB-00929,ORD-004275,4,Harga bersahabat untuk mahasiswa
+FB-00930,ORD-004280,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00931,ORD-004282,4,Harga bersahabat untuk mahasiswa
+FB-00932,ORD-004289,5,Aroma panggangan arangnya terasa
+FB-00933,ORD-004292,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00934,ORD-004296,5,Harga sebanding dengan porsi
+FB-00935,ORD-004298,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00936,ORD-004300,5,Tempat bersih dan nyaman untuk makan siang
+FB-00937,ORD-004301,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00938,ORD-004307,3,
+FB-00939,ORD-004309,5,
+FB-00940,ORD-004310,4,Promo mahasiswa sangat membantu
+FB-00941,ORD-004311,4,Harga bersahabat untuk mahasiswa
+FB-00942,ORD-004312,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00943,ORD-004313,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00944,ORD-004320,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00945,ORD-004322,5,Teh talua-nya wangi dan tidak amis
+FB-00946,ORD-004323,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00947,ORD-004325,5,Aroma panggangan arangnya terasa
+FB-00948,ORD-004326,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00949,ORD-004334,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00950,ORD-004337,4,Harga bersahabat untuk mahasiswa
+FB-00951,ORD-004343,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00952,ORD-004347,4,Harga bersahabat untuk mahasiswa
+FB-00953,ORD-004348,4,Pelayan ramah dan cepat tanggap
+FB-00954,ORD-004369,5,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00955,ORD-004373,4,Aroma panggangan arangnya terasa
+FB-00956,ORD-004376,4,Harga sebanding dengan porsi
+FB-00957,ORD-004380,3,Rice bowl datang sudah agak dingin
+FB-00958,ORD-004382,4,Harga sebanding dengan porsi
+FB-00959,ORD-004384,4,Promo mahasiswa sangat membantu
+FB-00960,ORD-004386,4,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00961,ORD-004391,4,Teh talua-nya wangi dan tidak amis
+FB-00962,ORD-004392,4,Aroma panggangan arangnya terasa
+FB-00963,ORD-004402,4,Tempat bersih dan nyaman untuk makan siang
+FB-00964,ORD-004404,5,Promo mahasiswa sangat membantu
+FB-00965,ORD-004407,3,Meja kurang bersih
+FB-00966,ORD-004411,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00967,ORD-004422,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00968,ORD-004428,4,Tempat bersih dan nyaman untuk makan siang
+FB-00969,ORD-004438,5,Teh talua-nya wangi dan tidak amis
+FB-00970,ORD-004445,4,Harga sebanding dengan porsi
+FB-00971,ORD-004451,3,Pesanan jam makan siang terlalu lama
+FB-00972,ORD-004460,4,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00973,ORD-004466,5,Rice bowl cepat disajikan dan porsinya pas
+FB-00974,ORD-004473,5,Aroma panggangan arangnya terasa
+FB-00975,ORD-004475,3,Harga sebanding dengan porsi
+FB-00976,ORD-004478,5,Steak-nya empuk dengan saus rendang yang kaya rempah
+FB-00977,ORD-004481,4,Harga bersahabat untuk mahasiswa
+FB-00978,ORD-004484,4,Harga bersahabat untuk mahasiswa
+FB-00979,ORD-004502,4,Promo mahasiswa sangat membantu
+FB-00980,ORD-004508,5,Harga sebanding dengan porsi
+FB-00981,ORD-004519,4,
+FB-00982,ORD-004521,4,Pelayan ramah dan cepat tanggap
+FB-00983,ORD-004533,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00984,ORD-004540,3,Antre panjang dan menunggu hampir 25 menit
+FB-00985,ORD-004542,5,
+FB-00986,ORD-004548,4,Harga sebanding dengan porsi
+FB-00987,ORD-004553,4,Rendang beef bowl-nya empuk dan bumbunya meresap
+FB-00988,ORD-004554,5,"Sambal ijo-nya nendang, cocok dengan nasi hangat"
+FB-00989,ORD-004561,4,Harga bersahabat untuk mahasiswa
+FB-00990,ORD-004571,5,Teh talua-nya wangi dan tidak amis

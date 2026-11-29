@@ -1,0 +1,27 @@
+menu_id,menu_name,category,station,price,food_cost,prep_mean_min,prep_sd_min,margin_pct,is_low_margin
+M01,Sirloin Steak Sutan 200g,Steak,Grill,65000,29000,10.0,2.0,55.4,False
+M02,Tenderloin Steak 200g,Steak,Grill,89000,42000,10.5,2.0,52.8,False
+M03,Ribeye Steak 250g,Steak,Grill,99000,49000,11.0,2.0,50.5,False
+M04,Wagyu Steak MB5 150g,Steak,Grill,145000,112000,12.0,2.5,22.8,True
+M05,Steak Saus Rendang,Steak,Grill,75000,33000,10.5,2.0,56.0,False
+M06,Steak Sambal Ijo,Steak,Grill,69000,30000,10.0,2.0,56.5,False
+M07,Chicken Grill Sambal Matah Bowl,Rice Bowl,Grill,32000,12500,7.0,1.5,60.9,False
+M08,Beef Slice Black Pepper Bowl,Rice Bowl,Grill,38000,16500,7.0,1.5,56.6,False
+M09,Rendang Beef Bowl,Rice Bowl,Kitchen,42000,19000,6.0,1.2,54.8,False
+M10,Udang Bakar Balado Bowl,Rice Bowl,Grill,45000,35000,8.5,1.8,22.2,True
+M11,Ikan Bakar Bowl,Rice Bowl,Grill,38000,24000,8.0,1.6,36.8,False
+M12,Salmon Grill Bowl,Rice Bowl,Grill,58000,45000,8.5,1.8,22.4,True
+M13,Telur Balado Bowl,Rice Bowl,Kitchen,25000,8500,5.0,1.0,66.0,False
+M14,Kentang Goreng,Sides,Fry,20000,6000,4.0,1.0,70.0,False
+M15,Perkedel Kentang,Sides,Fry,15000,4500,4.0,1.0,70.0,False
+M16,Sayur Daun Singkong,Sides,Kitchen,12000,3500,3.0,0.8,70.8,False
+M17,Salad Segar,Sides,Cold,18000,6500,3.0,0.8,63.9,False
+M18,Kerupuk Jangek,Sides,Fry,10000,3000,2.0,0.5,70.0,False
+M19,Sambal Ijo Extra,Sides,Kitchen,5000,1500,1.0,0.3,70.0,False
+M20,Teh Talua,Beverage,Bar,18000,5500,3.0,0.6,69.4,False
+M21,Es Kopi Susu Aren,Beverage,Bar,22000,7500,2.5,0.5,65.9,False
+M22,Teh Tarik Dingin,Beverage,Bar,18000,5000,2.5,0.5,72.2,False
+M23,Es Jeruk,Beverage,Bar,15000,4000,2.0,0.4,73.3,False
+M24,Air Mineral,Beverage,Bar,8000,2000,1.0,0.2,75.0,False
+M25,Es Cendol,Dessert,Cold,18000,6500,3.0,0.6,63.9,False
+M26,Pisang Bakar Keju Cokelat,Dessert,Grill,20000,7000,5.0,1.0,65.0,False

@@ -1,0 +1,8 @@
+pasangan,depan,belakang,rasio,status
+Teks Charcoal di atas Cream,#231F20,#FAF6F0,15.14,"Lulus 4,5:1"
+Teks Maroon di atas Cream,#9E1B1E,#FAF6F0,7.42,"Lulus 4,5:1"
+Teks Gold di atas Cream,#D9822B,#FAF6F0,2.72,Gagal
+Teks Hijau di atas Cream,#2E6F40,#FAF6F0,5.63,"Lulus 4,5:1"
+Teks Cream di atas Maroon,#FAF6F0,#9E1B1E,7.42,"Lulus 4,5:1"
+Teks Charcoal di atas Gold,#231F20,#D9822B,5.57,"Lulus 4,5:1"
+Teks Cream di atas Hijau,#FAF6F0,#2E6F40,5.63,"Lulus 4,5:1"

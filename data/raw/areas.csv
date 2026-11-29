@@ -1,0 +1,16 @@
+area_id,area_name,latitude,longitude,area_type
+A01,Padang Barat,-0.95,100.356,Kecamatan Padang
+A02,Padang Timur,-0.947,100.375,Kecamatan Padang
+A03,Padang Utara,-0.915,100.36,Kecamatan Padang
+A04,Padang Selatan,-0.985,100.375,Kecamatan Padang
+A05,Nanggalo,-0.9,100.375,Kecamatan Padang
+A06,Kuranji,-0.91,100.395,Kecamatan Padang
+A07,Pauh,-0.93,100.43,Kecamatan Padang
+A08,Lubuk Begalung,-0.97,100.39,Kecamatan Padang
+A09,Lubuk Kilangan,-0.98,100.43,Kecamatan Padang
+A10,Koto Tangah,-0.87,100.35,Kecamatan Padang
+A11,Bungus Teluk Kabung,-1.04,100.4,Kecamatan Padang
+A12,Bukittinggi,-0.3055,100.3692,Luar Kota
+A13,Pekanbaru,0.5071,101.4478,Luar Kota
+A14,Jakarta,-6.2088,106.8456,Luar Kota
+A15,Kuala Lumpur,3.139,101.6869,Luar Kota

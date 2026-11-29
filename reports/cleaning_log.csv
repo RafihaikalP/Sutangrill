@@ -1,0 +1,8 @@
+masalah,jumlah_ditemukan,teknik,alasan,jumlah_setelah
+Data duplikat,20,drop_duplicates(),Baris identik menggandakan pendapatan dan jumlah pesanan,0
+Nilai kosong (payment_method),114,Imputasi kategori 'Tidak diketahui',"Transaksi sah dan totalnya valid, sehingga tidak dibuang",0
+Nilai kosong (unit_price pada order_items),196,Isi dari harga di menu_cost,Harga resmi menu tersedia pada tabel referensi,0
+Format tanggal tidak konsisten (order_datetime),137,to_datetime dengan dua format (YYYY-MM-DD dan DD/MM/YYYY),Agar semua nilai bertipe datetime dan urutan waktu benar,0
+Tipe data salah (table_duration_min bertipe teks),30,Ekstrak angka dengan regex lalu to_numeric,Kolom durasi harus numerik untuk dihitung,0
+Format tidak konsisten (order_type),365,"Normalisasi huruf, spasi, dan tanda hubung",Satu kategori tidak boleh terpecah menjadi beberapa label,0
+Outlier tidak wajar (prep_minutes > 60 menit),6,Ganti dengan median prep_minutes per cabang,Nilai 100-240 menit tidak realistis untuk fast-casual (tiket dapur tidak ditutup),0
