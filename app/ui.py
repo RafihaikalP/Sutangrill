@@ -285,7 +285,15 @@ div[class*="st-key-card_"] .trace.bars .point path {{ transform-box:fill-box; tr
 div[class*="st-key-card_h"] .trace.bars .point path {{ transform-origin:left; animation-name:sg-grow-x; }}
 div[class*="st-key-card_"] .trace.scatter .js-line {{ transform-box:fill-box; transform-origin:left; animation:sg-grow-x 480ms var(--sg-ease) both; }}
 div[class*="st-key-card_"] .trace.scatter .points path, div[class*="st-key-card_"] .heatmaplayer, div[class*="st-key-card_"] .pielayer,
-div[class*="st-key-card_"] .boxlayer {{ animation:sg-fade 400ms ease-out both; }}
+div[class*="st-key-card_"] .boxlayer, div[class*="st-key-card_"] .polarlayer .trace path {{ animation:sg-fade 400ms ease-out both; }}
+
+/* ---------- layar penuh grafik ----------
+   transform/animasi pada kartu membuat bingkai layar penuh Streamlit (position:fixed) terkurung di dalam kartu,
+   sehingga tidak memenuhi layar dan sulit ditutup. Matikan saat layar penuh aktif. */
+div[class*="st-key-card_"]:has([aria-label="Close fullscreen"]),
+div[class*="st-key-card_"]:has([aria-label="Close fullscreen"]):hover {{ transform:none !important; animation:none !important;
+   box-shadow:none !important; transition:none !important; }}
+[data-testid="stFullScreenFrame"]:has([aria-label="Close fullscreen"]) {{ background:#FFFFFF; z-index:1000100; }}
 
 /* ---------- aksesibilitas gerak ---------- */
 @media (prefers-reduced-motion: reduce) {{
