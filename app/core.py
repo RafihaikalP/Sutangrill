@@ -403,7 +403,7 @@ def fig_delay_branch(F):
     if g.empty: return empty_fig()
     fig = go.Figure(go.Bar(x=g.cabang, y=g.p, marker_color=[BRAND["primary"] if v >= 10 else BRAND["muted"] for v in g.p],
                            text=[pct(v) for v in g.p], textposition="outside"))
-    fig.add_hline(y=10, line_dash="dash", line_color=BRAND["neutral"], annotation_text="target < 10%", annotation_position="top left")
+    fig.add_hline(y=10, line_dash="dash", line_color=BRAND["neutral"], line_width=1.4)
     fig.update_yaxes(title="% pesanan terlambat", range=[0, max(30, g.p.max() * 1.25)])
     return style(fig, "Pesanan terlambat per cabang")
 
@@ -666,6 +666,10 @@ def fig_to_frame(fig) -> pd.DataFrame:
             xs = list(tr.x) if tr.x is not None else list(range(z.shape[1]))
             ys = list(tr.y) if tr.y is not None else list(range(z.shape[0]))
             rows += [dict(seri=name, x=xs[j], y=ys[i], nilai=z[i, j]) for i in range(z.shape[0]) for j in range(z.shape[1])]
+        elif tr.type == "barpolar":
+            rows += [dict(seri=name, jam=t, nilai=v) for t, v in zip(tr.theta, tr.r)]
+        elif tr.type == "scatterpolar":
+            continue  # garis target, bukan data
         elif tr.type == "pie":
             rows += [dict(seri=name, x=lab, y=v) for lab, v in zip(tr.labels, tr.values)]
         elif tr.type in ("scattermap", "scattermapbox"):
@@ -813,3 +817,84 @@ def fig_branch_aov(F):
                              textposition="outside", hovertemplate="%{x}<br>" + t + ": Rp%{y:.0f} ribu<extra></extra>"))
     fig.update_layout(barmode="group"); fig.update_yaxes(title="Nilai pesanan rata-rata (ribu Rp)", range=[0, g.v.max() * 1.2])
     return style(fig, height=360, legend_top=True)
+
+
+# ----------------------------------------- grafik jam lingkar (pengganti heatmap)
+JAM = list(range(10, 22))                       # jam operasional 10.00-21.59
+JAM_LABEL = [f"{h:02d}.00" for h in JAM]
+
+
+def clock_fig(values, colors, hover, center_top, center_mid, center_bot, ref=None, ref_label="", rmax=None, suffix=""):
+    """Diagram jam dinding: satu batang per jam, 12.00 di atas, searah jarum jam.
+    values: Series berindeks jam (10-21). ref: lingkaran putus-putus untuk target."""
+    r = values.reindex(JAM).fillna(0)
+    fig = go.Figure(go.Barpolar(theta=JAM_LABEL, r=r.values, marker=dict(color=colors, line=dict(color="#FFFFFF", width=2)),
+                                customdata=np.c_[r.values], hovertemplate="Pukul %{theta}<br>" + hover + "<extra></extra>",
+                                name="nilai", showlegend=False))
+    if ref is not None:
+        fig.add_trace(go.Scatterpolar(theta=JAM_LABEL + JAM_LABEL[:1], r=[ref] * 13, mode="lines", name=ref_label,
+                                      line=dict(color=BRAND["neutral"], dash="dash", width=1.4), hoverinfo="skip"))
+    top = rmax if rmax is not None else max(float(r.max()), ref or 0) * 1.08 or 1
+    fig.update_layout(
+        polar=dict(hole=.34, bgcolor="#FFFFFF",
+                   angularaxis=dict(type="category", categoryorder="array", categoryarray=JAM_LABEL,
+                                    direction="clockwise", rotation=150, tickfont=dict(size=11, color=BRAND["neutral"]),
+                                    gridcolor=BRAND["grid"], linecolor=BRAND["grid"]),
+                   radialaxis=dict(range=[0, top], showline=False, gridcolor=BRAND["grid"], tickfont=dict(size=9, color="#6B655C"),
+                                   angle=105, tickangle=105, nticks=4, ticksuffix=suffix)),
+        showlegend=ref is not None, legend=dict(orientation="h", y=-0.06, x=.5, xanchor="center"),
+        annotations=[dict(text=f"<span style='font-size:10px;color:#6B655C'>{center_top}</span><br><b>{center_mid}</b><br>"
+                               f"<span style='font-size:10px;color:#6B655C'>{center_bot}</span>",
+                          x=.5, y=.5 if ref is None else .53, xref="paper", yref="paper", showarrow=False,
+                          font=dict(size=17, family=FONT_BODY, color=BRAND["neutral"]))])
+    fig = style(fig, height=440)
+    fig.update_layout(margin=dict(l=30, r=30, t=30, b=30 if ref is None else 50), separators=",.")
+    return fig
+
+
+def _scale_colors(v):
+    """Warna berurutan krem -> emas -> maroon sesuai nilai relatif (untuk jumlah pesanan)."""
+    hi = v.max() or 1
+    out = []
+    for x in v:
+        t = x / hi
+        out.append("#F0C9A5" if t < .45 else BRAND["secondary"] if t < .8 else BRAND["primary"])
+    return out
+
+
+def fig_orders_clock(F, mode="Semua hari"):
+    d = F.oc
+    if mode == "Hari kerja":
+        d = d[~d.is_weekend]
+    elif mode == "Akhir pekan":
+        d = d[d.is_weekend]
+    if d.empty: return empty_fig("Tidak ada pesanan pada pilihan hari ini")
+    n_days = d.date.nunique()
+    v = d.groupby("hour").size().reindex(JAM, fill_value=0) / n_days
+    pk = v.idxmax()
+    return clock_fig(v, _scale_colors(v.reindex(JAM).fillna(0)), "%{r:.1f} pesanan per hari",
+                     "jam tersibuk", f"{pk:02d}.00", f"{num(v.max())} pesanan/hari")
+
+
+def fig_delay_clock(F, cabang="Semua cabang"):
+    d = F.oc if cabang == "Semua cabang" else F.oc[F.oc.cabang == cabang]
+    if d.empty: return empty_fig()
+    g = d.groupby("hour").agg(p=("is_delayed", "mean"), n=("order_id", "count")).reindex(JAM)
+    v = (g.p * 100).fillna(0)
+    cols = [BRAND["primary"] if x > 20 else BRAND["secondary"] if x >= 10 else BRAND["muted"] for x in v]
+    return clock_fig(v, cols, "%{r:.1f}% pesanan terlambat", "terlambat", pct(d.is_delayed.mean() * 100),
+                     "rata-rata", ref=10, ref_label="target < 10%", rmax=max(40, v.max() * 1.1), suffix="%")
+
+
+def fig_occ_clock(F, cabang="Semua cabang"):
+    if F.occ.empty: return empty_fig()
+    inv = {v: k for k, v in SHORT.items()}
+    ids = F.branch_ids if cabang == "Semua cabang" else [inv[cabang]]
+    occ = F.occ[F.occ.branch_id.isin(ids)]
+    tables = F.D.branches[F.D.branches.branch_id.isin(ids)].total_tables.sum()
+    cap = tables * 60 * F.n_days
+    v = (occ.groupby("hour").minutes.sum().reindex(JAM, fill_value=0) / cap * 100) if cap else pd.Series(0, index=JAM)
+    cols = [BRAND["success"] if x >= 25 else BRAND["muted"] for x in v]
+    avg = occ.minutes.sum() / (tables * 12 * 60 * F.n_days) * 100 if tables else np.nan
+    return clock_fig(v, cols, "Okupansi %{r:.1f}%", "okupansi", pct(avg), "rata-rata harian",
+                     ref=25, ref_label="target 25%", rmax=max(45, v.max() * 1.1), suffix="%")

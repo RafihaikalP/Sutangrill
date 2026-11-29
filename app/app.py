@@ -222,6 +222,17 @@ def seg(label, options, key):
     return _c
 
 
+BR_OPTS = (["Semua cabang"] + sel_names) if len(sel_names) > 1 else sel_names
+BR_KEY = "_".join(n.split()[0].lower() for n in sel_names)
+
+
+def pick_branch(key):
+    """Dropdown cabang yang ringkas untuk header kartu (kunci ikut pilihan cabang di filter)."""
+    def _c():
+        return st.selectbox("Cabang", BR_OPTS, key=f"{key}_{BR_KEY}", label_visibility="collapsed", width=190)
+    return _c
+
+
 def goto(module):
     st.session_state.nav = module
 
@@ -467,7 +478,8 @@ if page == "Overview":
                                               terlambat=("is_delayed", "mean")).reset_index())
 elif page == "Orders":
     c1, c2 = st.columns([1.2, 1])
-    with c1: card("heat", "Pesanan per Jam dan Hari", "Semakin pekat semakin ramai", fig=C.fig_orders_heat(F))
+    with c1: card("clock_o", "Jam Ramai Pesanan", "Pesanan per hari tiap jam; maroon = paling ramai",
+                  fig_fn=lambda m: C.fig_orders_clock(F, m), control=seg("Hari", ["Semua hari", "Hari kerja", "Akhir pekan"], "seg_clock_o"))
     with c2: card("omix", "Jenis Pesanan per Cabang", "Dine-in, takeaway, dan delivery", fig=C.fig_order_mix(F))
     c3, c4 = st.columns([1, 1.4])
     with c3: card("rating", "Rating Pelanggan", "Rata-rata rating pesanan tepat waktu vs terlambat (asosiasi, bukan sebab-akibat)", fig=C.fig_rating(F))
@@ -477,9 +489,10 @@ elif page == "Kitchen":
     c1, c2 = st.columns(2)
     with c1: card("vhist", "Sebaran Waktu Persiapan", "Batang maroon = lewat 15 menit (terlambat)", fig=C.fig_prep_hist(F))
     with c2: card("box", "Waktu Persiapan per Stasiun", "Diurutkan dari median terlama", fig=C.fig_station_box(F))
-    c3, c4 = st.columns([1.3, 1])
-    with c3: card("dheat", "Pesanan Terlambat per Jam dan Hari", "Persentase pesanan lewat 15 menit", fig=C.fig_delay_heat(F))
-    with c4: card("dbr", "Keterlambatan per Cabang", "Maroon = di atas target 10%", fig=C.fig_delay_branch(F))
+    c3, c4 = st.columns([1.2, 1])
+    with c3: card("clock_d", "Jam Rawan Keterlambatan", "% lewat 15 menit; maroon > 20%, emas 10-20%",
+                  fig_fn=lambda b: C.fig_delay_clock(F, b), control=pick_branch("pick_clock_d"))
+    with c4: card("dbr", "Keterlambatan per Cabang", "Garis putus = target 10%; maroon = di atas target", fig=C.fig_delay_branch(F))
 elif page == "Inventory":
     c1, c2 = st.columns(2)
     with c1: card("hwaste", "Pemborosan per Bahan", "Garis putus = ambang 8%; maroon = di atas ambang", fig=C.fig_waste(F))
@@ -509,9 +522,10 @@ elif page == "Data & Export":
 elif page == "About Data":
     PAGES_EXTRA["About Data"]()
 else:
-    card("oheat", "Okupansi per Jam dan Cabang", "Persentase menit meja terisi dari kapasitas", fig=C.fig_occ_heat(F))
-    c1, c2 = st.columns(2)
-    with c1: card("dur", "Durasi Duduk Tamu", "Lama pemakaian meja menurut jumlah tamu", fig=C.fig_table_duration(F))
-    with c2: card("use", "Pemakaian Meja", "Jumlah pesanan dine-in per meja", fig=C.fig_table_use(F))
+    c1, c2 = st.columns([1.1, 1])
+    with c1: card("clock_t", "Okupansi Meja per Jam", "% menit meja terisi; hijau = capai target 25%",
+                  fig_fn=lambda b: C.fig_occ_clock(F, b), control=pick_branch("pick_clock_t"))
+    with c2: card("dur", "Durasi Duduk Tamu", "Lama pemakaian meja menurut jumlah tamu", fig=C.fig_table_duration(F))
+    card("use", "Pemakaian Meja", "Jumlah pesanan dine-in per meja; arsiran membedakan cabang", fig=C.fig_table_use(F))
 
 st.html(ui.COUNTUP_JS, unsafe_allow_javascript=True)
