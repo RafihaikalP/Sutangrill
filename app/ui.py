@@ -1,7 +1,15 @@
-"""ui.py - elemen tampilan SutanGrill (CSS, ikon SVG, komponen HTML). Tanpa logika data."""
+"""ui.py - elemen tampilan SutanGrill (CSS, ikon SVG, komponen HTML, skrip hitung-naik). Tanpa logika data."""
+import math
+import re
+
 from core import BRAND
 
-P, G, GR, N, BG, M, GRID = (BRAND[k] for k in ("primary", "secondary", "success", "neutral", "bg", "muted", "grid"))
+P, G, GR, N, BG = (BRAND[k] for k in ("primary", "secondary", "success", "neutral", "bg"))
+TXT2 = "#6B655C"       # teks sekunder (kontras 5,77:1 di atas putih)
+LINE = "#E8E1D6"       # garis kartu 1 px
+GOLD_LINE = "#E2B98C"  # garis emas tipis saat hover
+P_SOFT, GR_SOFT, G_SOFT, N_SOFT = "#F5E6E2", "#DDEBDF", "#FBEBD6", "#EEE9E1"
+G_TEXT = "#8A4B0B"     # cokelat emas untuk teks/ikon di atas latar emas lembut (bukan gold di atas cream)
 
 # Ikon garis sederhana (24x24, stroke) - dibuat sendiri, bukan salinan set ikon pihak lain
 _I = {
@@ -21,6 +29,13 @@ _I = {
  "bulb": '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
  "cal": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
  "pin": '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ "target": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ "chev": '<path d="M6 9l6 6 6-6"/>',
+ "db": '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+ "users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.5 3.5 5.2"/>',
+ "store": '<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9c0 1.7 1.3 3 2.7 3S9.3 10.7 9.3 9c0 1.7 1.2 3 2.7 3s2.7-1.3 2.7-3c0 1.7 1.2 3 2.6 3S20 10.7 20 9"/><path d="M5.5 12v8h13v-8M10 20v-4h4v4"/>',
+ "download": '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/>',
+ "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
 }
 
 
@@ -29,12 +44,13 @@ def icon(name, size=20, color="currentColor", sw=1.8):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_I[name]}</svg>')
 
 
-# Motif gonjong + kisi panggangan untuk banner (SVG, garis tipis)
+# Motif gonjong + kisi panggangan untuk banner (SVG, garis tipis). Kisi muncul bertahap, gonjong bergeser pelan satu kali.
 def hero_art():
-    lines = "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="200" />' for x in range(0, 460, 22))
+    lines = "".join(f'<line class="grid-l" style="--i:{k}" x1="{x}" y1="0" x2="{x}" y2="200" />'
+                    for k, x in enumerate(range(0, 460, 22)))
     return (f'<svg class="sg-art" viewBox="0 0 460 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">'
             f'<g stroke="{G}" stroke-width="1" opacity=".22">{lines}</g>'
-            f'<g fill="none" stroke="{G}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+            f'<g class="gonjong" fill="none" stroke="{G}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
             f'<path d="M40 180 C120 170 160 120 175 40 C190 110 215 150 230 150 C245 150 270 110 285 40 C300 120 340 170 420 180" opacity=".95"/>'
             f'<path d="M80 180 C140 172 170 135 182 80 C195 130 215 160 230 160 C245 160 265 130 278 80 C290 135 320 172 380 180" opacity=".5"/>'
             f'</g></svg>')
@@ -42,102 +58,323 @@ def hero_art():
 
 CSS = f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-html, body, [class*="css"], .stMarkdown, button, input {{ font-family:'Plus Jakarta Sans','Segoe UI',Arial,sans-serif; }}
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+:root {{ --sg-ease: cubic-bezier(.22,.61,.36,1); }}
+html, body, [class*="css"], .stMarkdown, button, input, textarea {{ font-family:'Plus Jakarta Sans','Segoe UI',Arial,sans-serif; }}
 .stApp {{ background:{BG}; }}
-header[data-testid="stHeader"] {{ background:transparent; }}
-.block-container {{ padding-top:1.6rem; padding-bottom:2rem; max-width:1480px; }}
+header[data-testid="stHeader"] {{ background:transparent; height:2.6rem; }}
+.stAppDeployButton, [data-testid="stAppDeployButton"] {{ display:none !important; }}
+.block-container {{ padding-top:2.9rem; padding-bottom:2rem; max-width:1480px; }}
 h1,h2,h3,.sg-serif {{ font-family:'Fraunces',Georgia,serif !important; color:{N}; letter-spacing:-.01em; }}
+div[data-testid="stElementContainer"][data-stale="true"] {{ opacity:.55; transition:opacity 200ms ease-out; }}
+
+/* ---------- keyframes (hanya transform & opacity, 150-500 ms) ---------- */
+@keyframes sg-in {{ from {{ opacity:0; transform:translateY(10px); }} to {{ opacity:1; transform:none; }} }}
+@keyframes sg-fade {{ from {{ opacity:0; }} to {{ opacity:1; }} }}
+@keyframes sg-grow-x {{ from {{ transform:scaleX(0); }} to {{ transform:scaleX(1); }} }}
+@keyframes sg-grow-y {{ from {{ transform:scaleY(0); }} to {{ transform:scaleY(1); }} }}
+@keyframes sg-pulse {{ 0% {{ transform:scale(1); }} 50% {{ transform:scale(1.07); }} 100% {{ transform:scale(1); }} }}
+@keyframes sg-drift {{ from {{ opacity:0; transform:translateX(14px); }} to {{ opacity:1; transform:none; }} }}
+@keyframes sg-ring {{ from {{ opacity:0; transform:rotate(-150deg); }} to {{ opacity:1; transform:rotate(-90deg); }} }}
+
+/* ---------- bilah atas ---------- */
+.sg-top {{ display:flex; align-items:center; justify-content:space-between; gap:1rem; margin:0 0 .9rem; padding:.55rem .6rem .55rem 1rem;
+   background:#FFFFFF; border:1px solid {LINE}; border-radius:16px; animation:sg-fade 300ms ease-out both; }}
+.sg-crumb {{ font-size:.78rem; color:{TXT2}; display:flex; align-items:center; gap:.45rem; }}
+.sg-crumb b {{ color:{N}; font-family:'Fraunces',serif; font-size:1.12rem; font-weight:700; }}
+.sg-crumb .sep {{ color:#B5AC9F; }}
+.sg-top-r {{ display:flex; align-items:center; gap:.7rem; }}
+.sg-chip-synth {{ font-size:.72rem; font-weight:700; color:{G_TEXT}; background:{G_SOFT}; border-radius:999px; padding:.28rem .7rem; display:inline-flex; align-items:center; gap:.35rem; }}
+.sg-bell {{ position:relative; width:38px; height:38px; border-radius:10px; background:{BG}; border:1px solid {LINE}; display:flex; align-items:center; justify-content:center; color:{N}; }}
+.sg-bell i {{ position:absolute; top:-6px; right:-6px; min-width:19px; height:19px; padding:0 5px; border-radius:999px; background:{P}; color:#FFF;
+   font-style:normal; font-size:.66rem; font-weight:800; display:flex; align-items:center; justify-content:center; border:2px solid #FFF;
+   animation:sg-pulse 500ms ease-out 3; }}
+.sg-bell i.ok {{ background:{GR}; animation:none; }}
+.sg-user {{ display:flex; align-items:center; gap:.55rem; padding-left:.7rem; border-left:1px solid {LINE}; }}
+.sg-user .av {{ width:36px; height:36px; border-radius:999px; background:{N}; color:#FFF; font-weight:700; font-size:.78rem; display:flex; align-items:center; justify-content:center; }}
+.sg-user b {{ display:block; font-size:.8rem; color:{N}; line-height:1.15; }}
+.sg-user small {{ font-size:.7rem; color:{TXT2}; }}
 
 /* ---------- sidebar gelap ---------- */
 section[data-testid="stSidebar"] {{ background:{N}; border-right:none; }}
-section[data-testid="stSidebar"] > div {{ padding-top:.4rem; }}
+section[data-testid="stSidebar"] > div {{ padding-top:.2rem; }}
 section[data-testid="stSidebar"] * {{ color:#EDE6DA; }}
-.sg-brand {{ display:flex; align-items:center; gap:.7rem; padding:.2rem .2rem 1rem; border-bottom:1px solid rgba(255,255,255,.10); margin-bottom:1rem; }}
-.sg-brand .chip {{ background:{BG}; border-radius:14px; width:52px; height:52px; display:flex; align-items:center; justify-content:center; flex:none; }}
+.sg-brand {{ display:flex; align-items:center; gap:.7rem; padding:.2rem .2rem 1rem; border-bottom:1px solid rgba(255,255,255,.10); margin-bottom:.6rem; }}
+.sg-brand .chip {{ background:{BG}; border-radius:12px; width:52px; height:52px; display:flex; align-items:center; justify-content:center; flex:none; }}
 .sg-brand .chip img {{ width:42px; height:42px; object-fit:contain; }}
 .sg-brand .name {{ font-family:'Fraunces',serif; font-weight:700; font-size:1.3rem; color:#FFFFFF !important; line-height:1.1; }}
 .sg-brand .tag {{ font-size:.68rem; color:#C9BFB0 !important; letter-spacing:.03em; }}
-.sg-navlabel {{ font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:#A79E91 !important; margin:.2rem 0 .5rem .3rem; }}
-/* radio menjadi menu */
-section[data-testid="stSidebar"] div[role="radiogroup"] {{ gap:.3rem; }}
+.sg-navlabel, section[data-testid="stSidebar"] div[role="radiogroup"] > div.sg-g::before {{ font-size:.66rem; letter-spacing:.14em; text-transform:uppercase; color:#A79E91 !important; font-weight:700; }}
+.sg-navlabel {{ margin:1.4rem 0 .5rem .3rem; }}
+section[data-testid="stSidebar"] div[role="radiogroup"] {{ gap:.25rem; }}
 section[data-testid="stSidebar"] div[role="radiogroup"] > div {{ width:100%; }}
-section[data-testid="stSidebar"] label[data-testid="stRadioOption"] {{ background:transparent; border-radius:12px; padding:.62rem .8rem; margin:0; width:100%;
-   border-left:4px solid transparent; cursor:pointer; box-sizing:border-box; display:flex; }}
-section[data-testid="stSidebar"] label[data-testid="stRadioOption"] > div {{ width:100%; }}
-section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover {{ background:rgba(255,255,255,.08); }}
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"] {{ background:transparent; border-radius:12px; padding:.6rem .8rem; margin:0; width:100%;
+   border-left:4px solid transparent; cursor:pointer; box-sizing:border-box; display:flex;
+   transition:background-color 220ms ease-out, border-color 220ms ease-out, transform 150ms ease-out; }}
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"] > div, section[data-testid="stSidebar"] label[data-testid="stRadioOption"] div[data-testid="stMarkdownContainer"] {{ width:100%; flex:1; }}
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover {{ background:rgba(250,246,240,.08); }}
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:active {{ transform:scale(.97); }}
 section[data-testid="stSidebar"] label[data-testid="stRadioOption"] > div > div:first-child {{ display:none; }}
-section[data-testid="stSidebar"] label[data-testid="stRadioOption"] p {{ font-size:.95rem; font-weight:500; margin:0; }}
-section[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] {{ background:{P}; border-left-color:{G}; }}
-section[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] p {{ color:#FFFFFF !important; font-weight:700; }}
-.sg-side-foot {{ margin-top:2rem; padding:.8rem .9rem; border-radius:12px; background:rgba(255,255,255,.06); font-size:.74rem; line-height:1.45; color:#C9BFB0 !important; }}
-.sg-side-foot b {{ color:#FFFFFF !important; }}
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"] p {{ font-size:.93rem; font-weight:500; margin:0; display:flex; align-items:center; width:100%; gap:.4rem; }}
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"] p::before {{ transition:transform 180ms ease-out; }}
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover p::before {{ transform:translateX(2px); }}
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"],
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:has(input:checked) {{ background:{P}; border-left-color:{G}; }}
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] p,
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"]:has(input:checked) p {{ color:#FFFFFF !important; font-weight:700; }}
 
 /* ---------- banner ---------- */
-.sg-hero {{ position:relative; overflow:hidden; background:{P}; border-radius:20px; padding:1.5rem 1.8rem 1.4rem; margin-bottom:1rem; color:#FFF; }}
+.sg-hero {{ position:relative; overflow:hidden; background:{P}; border-radius:20px; padding:1.4rem 1.8rem 1.3rem; margin-bottom:1rem; color:#FFF; animation:sg-in 350ms ease-out both; }}
 .sg-hero .sg-art {{ position:absolute; right:0; top:0; height:100%; width:55%; pointer-events:none; }}
+.sg-hero .grid-l {{ animation:sg-fade 300ms ease-out both; animation-delay:calc(var(--i) * 25ms); }}
+.sg-hero .gonjong {{ animation:sg-drift 480ms ease-out 120ms both; }}
 .sg-hero .eyebrow {{ font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#F6DDB8; font-weight:600; }}
-.sg-hero h1 {{ color:#FFFFFF !important; font-size:1.95rem; margin:.25rem 0 .2rem; line-height:1.15; }}
-.sg-hero p {{ color:#F8E9E3; margin:0 0 .9rem; font-size:.95rem; max-width:560px; }}
+.sg-hero h1 {{ color:#FFFFFF !important; font-size:1.85rem; margin:.25rem 0 .2rem; line-height:1.15; padding:0; }}
+.sg-hero p {{ color:#F8E9E3; margin:0 0 .85rem; font-size:.93rem; max-width:560px; }}
 .sg-pill {{ display:inline-flex; align-items:center; gap:.4rem; background:rgba(250,246,240,.14); border:1px solid rgba(250,246,240,.35);
-   border-radius:999px; padding:.32rem .8rem; font-size:.78rem; margin-right:.4rem; color:#FFF; }}
+   border-radius:999px; padding:.3rem .8rem; font-size:.78rem; margin-right:.4rem; color:#FFF; }}
 .sg-pill svg {{ stroke:#F6DDB8; }}
 
 /* ---------- filter bar ---------- */
-div[data-testid="stHorizontalBlock"]:has(.sg-filter-mark) {{ background:#FFFFFF; border:1px solid {GRID}; border-radius:16px; padding:.7rem 1rem .2rem; margin-bottom:1rem; }}
+div[data-testid="stHorizontalBlock"]:has(.sg-filter-mark) {{ background:#FFFFFF; border:1px solid {LINE}; border-radius:16px; padding:.7rem 1rem .2rem; margin-bottom:1rem; }}
 .sg-filter-mark {{ display:none; }}
-div[data-baseweb="select"] > div, div[data-baseweb="input"] > div {{ border-radius:10px !important; background:{BG} !important; border-color:{GRID} !important; }}
-div[data-baseweb="tag"] {{ background:{P} !important; border-radius:8px !important; }}
+div[data-baseweb="select"] > div, div[data-baseweb="input"] > div {{ border-radius:10px !important; background:{BG} !important; border-color:{LINE} !important;
+   transition:border-color 180ms ease-out; }}
+div[data-baseweb="select"] > div:hover, div[data-baseweb="input"] > div:hover {{ border-color:{GOLD_LINE} !important; }}
+div[data-baseweb="tag"] {{ background:{N} !important; border-radius:999px !important; transition:transform 150ms ease-out; }}
+div[data-baseweb="tag"]:active {{ transform:scale(.97); }}
 div[data-baseweb="tag"] span {{ color:#FFF !important; }}
-label[data-testid="stWidgetLabel"] p {{ font-size:.74rem; font-weight:600; letter-spacing:.03em; text-transform:uppercase; color:{M}; }}
+label[data-testid="stWidgetLabel"] p {{ font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:{TXT2}; }}
+
+/* ---------- tombol, segmented control, popover ---------- */
+.stButton button, div[data-testid="stDownloadButton"] button, div[data-testid="stPopover"] button {{ border-radius:10px;
+   transition:background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out, transform 150ms ease-out; }}
+.stButton button:active, div[data-testid="stDownloadButton"] button:active, div[data-testid="stPopover"] button:active,
+div[data-testid="stButtonGroup"] button:active {{ transform:scale(.97); }}
+div[data-testid="stDownloadButton"] button {{ border:1px solid {P}; color:{P}; background:#FFF; font-weight:600; }}
+div[data-testid="stDownloadButton"] button:hover, div[data-testid="stDownloadButton"] button:focus-visible {{ background:{P}; color:#FFF; }}
+.stButton button {{ border:1px solid {LINE}; background:{BG}; color:{N}; font-weight:600; font-size:.82rem; }}
+.stButton button:hover {{ border-color:{P}; color:{P}; background:#FFF; }}
+div[data-testid="stPopover"] > div > button, div[data-testid="stPopover"] button[kind] {{ border:1px solid transparent; background:transparent; color:{TXT2};
+   min-height:32px; padding:0 .45rem; }}
+div[data-testid="stPopover"] button:hover {{ background:{BG}; border-color:{LINE}; color:{N}; }}
+div[data-testid="stPopoverBody"] {{ border-radius:12px; border:1px solid {LINE}; }}
+div[data-testid="stButtonGroup"] {{ background:{BG}; border:1px solid {LINE}; border-radius:10px; padding:3px; gap:2px; }}
+div[data-testid="stButtonGroup"] button {{ border:none !important; border-radius:8px !important; background:transparent; color:{TXT2}; font-size:.76rem; font-weight:600;
+   min-height:28px; padding:.15rem .65rem; transition:background-color 180ms ease-out, color 180ms ease-out, transform 150ms ease-out; }}
+div[data-testid="stButtonGroup"] button:hover {{ color:{N}; background:#FFF; }}
+div[data-testid="stButtonGroup"] button[kind$="Active"], div[data-testid="stButtonGroup"] button[aria-checked="true"] {{ background:{N} !important; color:#FFF !important; }}
+div[data-testid="stButtonGroup"] button p {{ font-size:.76rem; color:inherit; }}
 
 /* ---------- kartu ---------- */
-div[data-testid="stVerticalBlockBorderWrapper"]:has(> div > div[data-testid="stVerticalBlock"] .sg-card-mark),
-div.st-key-card_wrap {{ }}
-div[class*="st-key-card"] {{ background:#FFFFFF; border:1px solid {GRID}; border-radius:16px; padding:.9rem 1rem .5rem; box-shadow:none; }}
-.sg-card-title {{ font-family:'Fraunces',serif; font-weight:700; font-size:1.08rem; color:{N}; margin:0 0 .1rem; }}
-.sg-card-sub {{ font-size:.78rem; color:{M}; margin-bottom:.4rem; }}
-h2.sg-sec {{ font-size:1.25rem; margin:.4rem 0 .6rem; }}
+.kpi, div[class*="st-key-card_"], .ins-wrap {{ transition:transform 220ms var(--sg-ease), box-shadow 220ms ease-out, border-color 220ms ease-out; }}
+.kpi:hover, div[class*="st-key-card_"]:hover, .ins-wrap:hover {{ transform:translateY(-3px); box-shadow:0 8px 20px rgba(35,31,32,.06); border-color:{GOLD_LINE}; }}
+div[class*="st-key-card_"] {{ background:#FFFFFF; border:1px solid {LINE}; border-radius:16px; padding:.9rem 1rem .6rem; box-shadow:none;
+   animation:sg-in 380ms ease-out both; }}
+div[class*="st-key-hd_"] {{ gap:.5rem; }}
+div[class*="st-key-hd_"] [data-testid="stMarkdownContainer"] {{ margin-bottom:0 !important; }}
+div[class*="st-key-hd_"] {{ padding-bottom:.2rem; }}
+.sg-card-title {{ font-family:'Fraunces',serif; font-weight:700; font-size:1.06rem; color:{N}; margin:0 0 .1rem; line-height:1.25; }}
+.sg-card-sub {{ font-size:.77rem; color:{TXT2}; margin-bottom:.25rem; }}
+.sg-pop-title {{ font-weight:700; font-size:.86rem; color:{N}; }}
+.sg-pop-note {{ font-size:.76rem; color:{TXT2}; margin:.2rem 0 .6rem; line-height:1.45; }}
 
-.kpi {{ background:#FFF; border:1px solid {GRID}; border-radius:16px; padding:.95rem 1rem .85rem; margin-bottom:.8rem; min-height:158px; display:flex; flex-direction:column; }}
+.kpi {{ background:#FFF; border:1px solid {LINE}; border-radius:16px; padding:.9rem 1rem .8rem; margin-bottom:.8rem; min-height:166px; display:flex; flex-direction:column;
+   animation:sg-in 360ms ease-out both; animation-delay:var(--d, 0ms); }}
 .kpi-top {{ display:flex; align-items:center; gap:.6rem; }}
-.kpi-ico {{ width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center; flex:none; background:#F3E4E0; color:{P}; }}
-.kpi-ico.g {{ background:#FBEBD6; color:#8A4B0B; }} .kpi-ico.s {{ background:#DDEBDF; color:{GR}; }} .kpi-ico.n {{ background:#E9E5DE; color:{N}; }}
-.kpi-label {{ font-size:.78rem; font-weight:600; color:{M}; line-height:1.2; }}
-.kpi-value {{ font-weight:700; font-size:1.75rem; color:{N}; line-height:1.2; margin:.55rem 0 .25rem; }}
-.kpi-value small {{ font-size:.85rem; font-weight:500; color:{M}; }}
-.kpi-foot {{ margin-top:auto; min-height:26px; display:flex; align-items:center; justify-content:space-between; gap:.4rem; flex-wrap:wrap; }}
-.kpi-tag {{ font-size:.7rem; font-weight:700; padding:.16rem .55rem; border-radius:999px; white-space:nowrap; }}
-.kpi-tag.ok {{ background:#DDEBDF; color:{GR}; }} .kpi-tag.bad {{ background:#F3E4E0; color:{P}; }} .kpi-tag.info {{ background:#ECE7DF; color:{N}; }}
-.kpi-sub {{ font-size:.72rem; color:{M}; }}
-.bar {{ height:6px; background:#EEE7DC; border-radius:99px; overflow:hidden; margin:.1rem 0 .4rem; }}
-.bar > i {{ display:block; height:100%; border-radius:99px; background:{P}; }} .bar.ok > i {{ background:{GR}; }}
+.kpi-ico {{ width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex:none; background:{P_SOFT}; color:{P}; }}
+.kpi-ico.g {{ background:{G_SOFT}; color:{G_TEXT}; }} .kpi-ico.s {{ background:{GR_SOFT}; color:{GR}; }} .kpi-ico.n {{ background:{N_SOFT}; color:{N}; }}
+.kpi-label {{ font-size:.78rem; font-weight:600; color:{TXT2}; line-height:1.2; flex:1; }}
+.kpi-delta {{ font-size:.68rem; font-weight:700; color:{N}; background:{N_SOFT}; border-radius:999px; padding:.14rem .5rem; white-space:nowrap; }}
+.kpi-mid {{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.25rem .5rem; margin:.5rem 0 .3rem; min-width:0; }}
+.kpi-value {{ font-weight:800; font-size:clamp(1.35rem, 1.6vw, 1.7rem); color:{N}; line-height:1.15; font-variant-numeric:tabular-nums; white-space:nowrap; }}
+.kpi-value small {{ font-size:.82rem; font-weight:600; color:{TXT2}; }}
+.spark {{ display:block; width:100%; border-radius:8px; margin:.1rem 0 .55rem; }}
+.spark .ln {{ transform-box:fill-box; transform-origin:left; animation:sg-grow-x 450ms ease-out 150ms both; }}
+.kpi-foot {{ margin-top:auto; min-height:24px; display:flex; align-items:center; justify-content:space-between; gap:.4rem; flex-wrap:wrap; }}
+.kpi-tag {{ font-size:.68rem; font-weight:700; padding:.16rem .55rem; border-radius:999px; white-space:nowrap; display:inline-block;
+   animation:sg-pulse 420ms ease-out 450ms 1; }}
+.kpi-tag.ok {{ background:{GR_SOFT}; color:{GR}; }} .kpi-tag.bad {{ background:{P_SOFT}; color:{P}; }} .kpi-tag.info {{ background:{N_SOFT}; color:{N}; animation:none; }}
+.kpi-tag.alarm {{ background:{P}; color:#FFF; animation:sg-pulse 500ms ease-out 450ms 3; }}
+.kpi-sub {{ font-size:.71rem; color:{TXT2}; }}
+.bar {{ height:6px; background:#EEE7DC; border-radius:999px; overflow:hidden; margin:.1rem 0 .45rem; }}
+.bar > i {{ display:block; height:100%; border-radius:999px; background:{P}; transform-origin:left; animation:sg-grow-x 480ms var(--sg-ease) 200ms both; }}
+.bar.ok > i {{ background:{GR}; }} .bar.mid > i {{ background:#8C857B; }}
+
+/* ---------- donat: ringkasan jenis pesanan ---------- */
+.mix-row {{ display:grid; grid-template-columns:auto 1fr auto auto; gap:.6rem; align-items:center; padding:.42rem 0; border-top:1px solid {LINE}; font-size:.8rem; }}
+.mix-row .sw {{ width:10px; height:10px; border-radius:3px; }}
+.mix-row b {{ color:{N}; }} .mix-row span.r {{ color:{TXT2}; font-size:.74rem; text-align:right; }}
+
+/* ---------- tabel menu prioritas ---------- */
+.sg-table {{ width:100%; border-collapse:collapse; font-size:.8rem; border:none !important; margin:0; }}
+.sg-table th, .sg-table td {{ border-left:none !important; border-right:none !important; border-top:none !important; background:transparent; }}
+.sg-table th {{ text-align:left; font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:{TXT2}; font-weight:700; padding:.4rem .5rem; border-bottom:1px solid {LINE}; }}
+.sg-table td {{ padding:.5rem .5rem; border-bottom:1px solid #F1ECE4; color:{N}; vertical-align:middle; }}
+.sg-table tr {{ animation:sg-fade 300ms ease-out both; }}
+.sg-table tbody tr:hover td {{ background:{BG}; }}
+.sg-table td.num {{ text-align:right; font-variant-numeric:tabular-nums; }}
+.sg-table .mn {{ font-weight:700; }} .sg-table .ct {{ font-size:.7rem; color:{TXT2}; }}
+.sg-table .bar {{ margin:0; min-width:90px; }}
+.st-chip {{ font-size:.68rem; font-weight:700; padding:.16rem .6rem; border-radius:999px; white-space:nowrap; }}
+.st-chip.bad {{ background:{P_SOFT}; color:{P}; }} .st-chip.mid {{ background:{N_SOFT}; color:{N}; }} .st-chip.ok {{ background:{GR_SOFT}; color:{GR}; }}
+
+/* ---------- cincin target ---------- */
+.ring-wrap {{ display:flex; flex-direction:column; gap:.6rem; align-items:center; }}
+.ring-svg {{ flex:none; }}
+.ring-arc {{ transform-box:view-box; transform-origin:100px 100px; transform:rotate(-90deg); animation:sg-ring 480ms var(--sg-ease) both; animation-delay:var(--d,0ms); }}
+.ring-leg {{ width:100%; min-width:0; }}
+.ring-lbl {{ fill:#FFFFFF; font-size:9px; font-weight:800; font-family:'Plus Jakarta Sans',sans-serif; animation:sg-fade 300ms ease-out both; animation-delay:var(--d,0ms); }}
+.ring-item {{ display:grid; grid-template-columns:22px 1fr auto; gap:.5rem; align-items:center; padding:.38rem 0; border-top:1px solid {LINE}; }}
+.ring-item:first-child {{ border-top:none; }}
+.ring-no {{ width:22px; height:22px; border-radius:999px; font-size:.68rem; font-weight:800; display:flex; align-items:center; justify-content:center; }}
+.ring-no.ok {{ background:{GR_SOFT}; color:{GR}; }} .ring-no.bad {{ background:{P_SOFT}; color:{P}; }}
+.ring-name {{ font-size:.8rem; font-weight:700; color:{N}; line-height:1.2; }}
+.ring-note {{ font-size:.7rem; color:{TXT2}; }}
+.ring-val {{ text-align:right; font-size:.8rem; font-weight:700; color:{N}; font-variant-numeric:tabular-nums; }}
+.ring-val small {{ display:block; font-size:.68rem; color:{TXT2}; font-weight:600; }}
 
 /* ---------- insight ---------- */
-.ins-wrap {{ background:#FFFFFF; border:1px solid {GRID}; border-radius:16px; padding:1rem 1.1rem .5rem; }}
-.ins-head0 {{ display:flex; align-items:center; gap:.5rem; margin-bottom:.7rem; }}
-.ins-head0 .ico {{ width:34px; height:34px; border-radius:10px; background:#FBEBD6; color:#8A4B0B; display:flex; align-items:center; justify-content:center; }}
-.ins {{ background:{BG}; border-radius:12px; padding:.65rem .8rem; margin-bottom:.6rem; border-left:5px solid {P}; }}
+.ins-wrap {{ background:#FFFFFF; border:1px solid {LINE}; border-radius:16px; padding:1rem 1.1rem .5rem; animation:sg-in 380ms ease-out both; }}
+.ins-head0 {{ display:flex; align-items:center; gap:.6rem; margin-bottom:.7rem; }}
+.ins-head0 .ico {{ width:36px; height:36px; border-radius:10px; background:{G_SOFT}; color:{G_TEXT}; display:flex; align-items:center; justify-content:center; flex:none; }}
+.ins {{ background:{BG}; border-radius:12px; padding:.6rem .8rem; margin-bottom:.6rem; border-left:5px solid {P}; interpolate-size:allow-keywords; }}
 .ins.ok {{ border-left-color:{GR}; }}
-.ins-name {{ display:inline-block; font-size:.66rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:{P}; background:#F3E4E0; padding:.1rem .5rem; border-radius:999px; }}
-.ins.ok .ins-name {{ color:{GR}; background:#DDEBDF; }}
-.ins-title {{ font-weight:700; font-size:.92rem; color:{N}; margin-top:.3rem; }}
-.ins-detail {{ font-size:.8rem; margin-top:.15rem; color:#4A4446; }}
-.ins-action {{ font-size:.78rem; margin-top:.4rem; padding:.35rem .6rem; background:{N}; color:#FFF !important; border-radius:8px; display:block; }}
-.ins-action b {{ color:{G} !important; }}
+.ins summary {{ list-style:none; cursor:pointer; display:grid; grid-template-columns:1fr auto; gap:.4rem; align-items:start; }}
+.ins summary::-webkit-details-marker {{ display:none; }}
+.ins summary .chev {{ color:{TXT2}; transition:transform 250ms ease-out; margin-top:.1rem; }}
+.ins[open] summary .chev {{ transform:rotate(180deg); }}
+.ins::details-content {{ block-size:0; overflow:hidden; opacity:0; transition:block-size 300ms ease-out, opacity 250ms ease-out, content-visibility 300ms allow-discrete; }}
+.ins[open]::details-content {{ block-size:auto; opacity:1; }}
+.ins-name {{ display:inline-block; font-size:.64rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:{P}; background:{P_SOFT};
+   padding:.12rem .55rem; border-radius:999px; animation:sg-pulse 420ms ease-out 400ms 1; }}
+.ins.ok .ins-name {{ color:{GR}; background:{GR_SOFT}; }}
+.ins-title {{ font-weight:700; font-size:.9rem; color:{N}; margin-top:.3rem; }}
+.ins-detail {{ font-size:.79rem; margin-top:.2rem; color:#4A4446; line-height:1.45; }}
+.ins-action {{ font-size:.77rem; margin:.45rem 0 .1rem; padding:.4rem .65rem; background:{N}; color:#FFF !important; border-radius:10px; display:block; line-height:1.4; }}
+.ins-action b {{ color:#F2C08A !important; }}
 
-/* status & download */
-.sg-chip {{ display:inline-block; font-size:.72rem; font-weight:700; padding:.15rem .6rem; border-radius:999px; }}
-div[data-testid="stDownloadButton"] button {{ border-radius:10px; border:1px solid {P}; color:{P}; background:#FFF; font-weight:600; }}
-div[data-testid="stDownloadButton"] button:hover {{ background:{P}; color:#FFF; }}
+/* ---------- tile ringkasan kecil (Data & Export) ---------- */
+.tiles {{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; margin-bottom:1rem; }}
+.tile {{ background:#FFF; border:1px solid {LINE}; border-radius:16px; padding:.85rem 1rem; display:flex; gap:.7rem; align-items:center;
+   animation:sg-in 360ms ease-out both; animation-delay:var(--d,0ms); transition:transform 220ms var(--sg-ease), border-color 220ms ease-out; }}
+.tile:hover {{ transform:translateY(-3px); border-color:{GOLD_LINE}; }}
+.tile .kpi-ico {{ width:40px; height:40px; }}
+.tile b {{ display:block; font-size:1.3rem; color:{N}; font-variant-numeric:tabular-nums; line-height:1.15; }}
+.tile > div > span {{ font-size:.74rem; color:{TXT2}; }}
+/* ---------- skor cabang & tentang data ---------- */
+.sg-table td.ok {{ color:{GR}; font-weight:700; }} .sg-table td.bad {{ color:{P}; font-weight:700; }}
+.sg-table td .best {{ display:inline-block; margin-right:.3rem; font-size:.8rem; color:{G_TEXT}; }}
+.sg-table td.num {{ white-space:nowrap; }}
+.sg-table.wrap td {{ white-space:normal; }}
+.about p, .about li {{ font-size:.84rem; color:#3A3436; line-height:1.6; }}
+.about ul {{ padding-left:1.1rem; margin:.2rem 0 .4rem; }}
+.about .legend-sw {{ display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:-1px; margin-right:.35rem; }}
+.note-box {{ background:{G_SOFT}; color:#4A3415; border-radius:12px; padding:.7rem .9rem; font-size:.82rem; line-height:1.5; margin:.3rem 0 .6rem; }}
+.note-box b {{ color:{G_TEXT}; }}
+@media (max-width: 1200px) {{ .tiles {{ grid-template-columns:repeat(2, minmax(0,1fr)); }} }}
+
+/* ---------- ringkasan cabang ---------- */
+.br-row {{ padding:.6rem 0; border-top:1px solid {LINE}; font-size:.84rem; }}
+.br-h {{ display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-bottom:.35rem; }}
+.br-m {{ display:flex; flex-wrap:wrap; gap:.2rem .9rem; font-size:.76rem; color:{TXT2}; margin-top:.35rem; }}
+.br-m b {{ color:{N}; }}
+
+/* ---------- animasi grafik Plotly (masuk < 500 ms) ---------- */
+div[class*="st-key-card_"] .trace.bars .point path {{ transform-box:fill-box; transform-origin:bottom; animation:sg-grow-y 450ms var(--sg-ease) both; }}
+div[class*="st-key-card_h"] .trace.bars .point path {{ transform-origin:left; animation-name:sg-grow-x; }}
+div[class*="st-key-card_"] .trace.scatter .js-line {{ transform-box:fill-box; transform-origin:left; animation:sg-grow-x 480ms var(--sg-ease) both; }}
+div[class*="st-key-card_"] .trace.scatter .points path, div[class*="st-key-card_"] .heatmaplayer, div[class*="st-key-card_"] .pielayer,
+div[class*="st-key-card_"] .boxlayer {{ animation:sg-fade 400ms ease-out both; }}
+
+/* ---------- aksesibilitas gerak ---------- */
+@media (prefers-reduced-motion: reduce) {{
+  *, *::before, *::after {{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }}
+  .kpi:hover, div[class*="st-key-card_"]:hover, .ins-wrap:hover {{ transform:none !important; }}
+}}
 </style>
 """
+
+# Hitung naik (count-up) angka KPI. Nilai akhir sudah ada di HTML, jadi tanpa JS atau dengan
+# prefers-reduced-motion angka langsung tampil apa adanya. Satu MutationObserver untuk semua render ulang.
+COUNTUP_JS = """
+<script>
+(function () {
+  if (window.__sgCount) { window.__sgCount(); return; }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function fmt(v, d) { return v.toLocaleString('id-ID', {minimumFractionDigits: d, maximumFractionDigits: d}); }
+  function run() {
+    var els = document.querySelectorAll('[data-count]:not([data-done])');
+    els.forEach(function (el) {
+      el.setAttribute('data-done', '1');
+      if (reduce.matches) return;
+      var to = parseFloat(el.dataset.count), d = parseInt(el.dataset.dec || '0', 10), fin = el.textContent, t0 = null, D = 700;
+      function step(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = p < 1 ? fmt(to * e, d) : fin;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      el.textContent = fmt(0, d);
+      requestAnimationFrame(step);
+    });
+  }
+  var queued = false;
+  window.__sgCount = run;
+  new MutationObserver(function () {
+    if (queued) return; queued = true;
+    requestAnimationFrame(function () { queued = false; run(); });
+  }).observe(document.body, {childList: true, subtree: true});
+  run();
+})();
+</script>
+"""
+
+_NUM = re.compile(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?")
+
+
+def countup(text):
+    """Bungkus angka pertama pada teks berformat Indonesia agar dihitung naik oleh COUNTUP_JS."""
+    m = _NUM.search(text)
+    if not m:
+        return text
+    s = m.group(0)
+    val = float(s.replace(".", "").replace(",", "."))
+    dec = len(s.split(",")[1]) if "," in s else 0
+    return f"{text[:m.start()]}<span data-count='{val}' data-dec='{dec}'>{s}</span>{text[m.end():]}"
+
+
+def sparkline(values, tone="n", w=240, h=34):
+    vals = [v for v in values if v is not None and not (isinstance(v, float) and math.isnan(v))]
+    if len(vals) < 2:
+        return ""
+    lo, hi = min(vals), max(vals)
+    rng = (hi - lo) or 1
+    pts = [(i / (len(vals) - 1) * (w - 4) + 2, h - 4 - (v - lo) / rng * (h - 10)) for i, v in enumerate(vals)]
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    area = f"M{pts[0][0]:.1f},{h} L" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + f" L{pts[-1][0]:.1f},{h} Z"
+    stroke, fill = {"bad": (P, P_SOFT), "ok": (GR, GR_SOFT)}.get(tone, (N, N_SOFT))
+    lx, ly = pts[-1]
+    return (f"<svg class='spark' width='100%' height='{h}' viewBox='0 0 {w} {h}' preserveAspectRatio='none' aria-hidden='true' style='background:{BG}'>"
+            f"<path d='{area}' fill='{fill}' opacity='.9'/>"
+            f"<polyline class='ln' points='{line}' fill='none' stroke='{stroke}' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke'/>"
+            f"</svg>")
+
+
+def topbar(page, group, alerts, scope):
+    badge = f"<i class='{'ok' if not alerts else ''}'>{alerts}</i>"
+    title = f"{alerts} peringatan aktif" if alerts else "Tidak ada peringatan aktif"
+    return (f"<div class='sg-top'><div class='sg-crumb'><span>SutanGrill</span><span class='sep'>/</span><span>{group}</span>"
+            f"<span class='sep'>/</span><b>{page}</b></div>"
+            f"<div class='sg-top-r'><span class='sg-chip-synth' title='Data sintetis 1-31 Oktober 2026; pola dirancang sehingga temuan tidak dapat digeneralisasi ke restoran nyata. Koordinat asal pelanggan bersifat pendekatan.'>{icon('db', 13, G_TEXT)}Data sintetis</span>"
+            f"<span class='sg-bell' title='{title}' aria-label='{title}'>{icon('bell', 18)}{badge}</span>"
+            f"<span class='sg-user'><span class='av' aria-hidden='true'>MR</span><span><b>Manajer Restoran</b><small>{scope}</small></span></span>"
+            f"</div></div>")
 
 
 def sidebar_brand(logo_b64):
     return (f"<div class='sg-brand'><div class='chip'><img src='data:image/png;base64,{logo_b64}' alt='Logo SutanGrill'></div>"
-            f"<div><div class='name'>SutanGrill</div><div class='tag'>Analitik Operasional</div></div></div>"
-            f"<div class='sg-navlabel'>Modul</div>")
+            f"<div><div class='name'>SutanGrill</div><div class='tag'>Analitik Operasional</div></div></div>")
 
 
 def hero(title, subtitle, pills):
@@ -146,24 +383,112 @@ def hero(title, subtitle, pills):
             f"<h1>{title}</h1><p>{subtitle}</p><div>{ps}</div></div>")
 
 
-def kpi_card(label, value_html, ico, tone="", tag=None, tag_cls="info", sub="", bar=None):
+def kpi_card(label, value_html, ico, tone="", tag=None, tag_cls="info", sub="", bar=None, spark="", delta="", delay=0):
     b = ""
     if bar is not None:
         b = f"<div class='bar {'ok' if tag_cls == 'ok' else ''}'><i style='width:{max(2, min(100, bar)):.0f}%'></i></div>"
     t = f"<span class='kpi-tag {tag_cls}'>{tag}</span>" if tag else ""
-    return (f"<div class='kpi'><div class='kpi-top'><div class='kpi-ico {tone}'>{icon(ico, 20)}</div><div class='kpi-label'>{label}</div></div>"
-            f"<div class='kpi-value'>{value_html}</div>{b}<div class='kpi-foot'>{t}<span class='kpi-sub'>{sub}</span></div></div>")
+    d = f"<span class='kpi-delta' title='Rata-rata 7 hari terakhir dibanding 7 hari sebelumnya'>{delta}</span>" if delta else ""
+    return (f"<div class='kpi' style='--d:{delay}ms'><div class='kpi-top'><div class='kpi-ico {tone}'>{icon(ico, 20)}</div>"
+            f"<div class='kpi-label'>{label}</div></div>"
+            f"<div class='kpi-mid'><div class='kpi-value'>{countup(value_html)}</div>{d}</div>{spark}{b}"
+            f"<div class='kpi-foot'>{t}<span class='kpi-sub'>{sub}</span></div></div>")
 
 
-def insight_panel(items):
-    body = ""
+def card_head(title, sub=""):
+    return f"<div class='sg-card-title'>{title}</div>" + (f"<div class='sg-card-sub'>{sub}</div>" if sub else "")
+
+
+def insight_panel(items, open_all=False):
+    body, opened = "", False
     for i in items:
         ok = i["level"] == "ok"
         mark = "&#10004; Aman" if ok else "&#9650; Perlu tindakan"
-        body += (f"<div class='ins {'ok' if ok else ''}'><span class='ins-name'>{mark} &middot; {i['name']}</span>"
-                 f"<div class='ins-title'>{i['title']}</div>"
-                 + (f"<div class='ins-detail'>{i['detail']}</div>" if i["detail"] else "")
-                 + (f"<div class='ins-action'><b>Saran:</b> {i['action']}</div>" if i["action"] else "") + "</div>")
+        head = (f"<div><span class='ins-name'>{mark} &middot; {i['name']}</span>"
+                f"<div class='ins-title'>{i['title']}</div></div>")
+        inner = ((f"<div class='ins-detail'>{i['detail']}</div>" if i["detail"] else "")
+                 + (f"<div class='ins-action'><b>Saran:</b> {i['action']}</div>" if i["action"] else ""))
+        if inner:
+            body += (f"<details class='ins {'ok' if ok else ''}' {'open' if not ok and (open_all or not opened) else ''}><summary>{head}"
+                     f"<span class='chev'>{icon('chev', 16)}</span></summary>{inner}</details>")
+            opened = opened or not ok
+        else:
+            body += f"<div class='ins {'ok' if ok else ''}'>{head}</div>"
     return (f"<div class='ins-wrap'><div class='ins-head0'><div class='ico'>{icon('bulb', 18)}</div>"
             f"<div><div class='sg-card-title' style='margin:0'>Panel Insight Otomatis</div>"
-            f"<div class='sg-card-sub' style='margin:0'>Aturan: margin, keterlambatan, stok, pemborosan</div></div></div>{body}</div>")
+            f"<div class='sg-card-sub' style='margin:0'>Empat aturan bisnis, dihitung ulang dari filter aktif. Klik kartu untuk buka/tutup.</div></div></div>{body}</div>")
+
+
+def mix_summary(g, colors, fmt_n, fmt_pct, fmt_idr):
+    rows = "".join(f"<div class='mix-row'><span class='sw' style='background:{colors[t]}'></span><b>{t}</b>"
+                   f"<span>{fmt_n(r.n)} &middot; {fmt_pct(r.share)}</span><span class='r'>rata-rata {fmt_idr(r.avg)}</span></div>"
+                   for t, r in g.iterrows())
+    return f"<div style='margin-top:.2rem'>{rows}</div>"
+
+
+def priority_table(df, fmt_n, fmt_pct, fmt_idr):
+    cls = {"Perlu tindakan": "bad", "Pantau": "mid", "Aman": "ok"}
+    rows = ""
+    for k, (name, r) in enumerate(df.iterrows()):
+        c = cls[r.status]
+        rows += (f"<tr style='animation-delay:{k * 40}ms'><td><div class='mn'>{name}</div><div class='ct'>{r.category}</div></td>"
+                 f"<td class='num'>{fmt_n(r.porsi)}</td><td class='num'>{fmt_idr(r.laba)}</td><td class='num'><b>{fmt_pct(r.margin_pct)}</b></td>"
+                 f"<td><div class='bar {c}' title='{fmt_pct(r.progress, 0)} dari target 56%'><i style='width:{max(2, r.progress):.0f}%'></i></div></td>"
+                 f"<td><span class='st-chip {c}'>{r.status}</span></td></tr>")
+    return ("<table class='sg-table'><thead><tr><th>Menu</th><th style='text-align:right'>Porsi</th><th style='text-align:right'>Laba kotor</th>"
+            "<th style='text-align:right'>Margin</th><th>Progres ke 56%</th><th>Status</th></tr></thead>"
+            f"<tbody>{rows}</tbody></table>")
+
+
+def ring_card(rows, fmt_num):
+    radii = [86, 71, 56, 41, 26]
+    arcs, legend = "", ""
+    for k, (r, rad) in enumerate(zip(rows, radii)):
+        circ = 2 * math.pi * rad
+        prog = 0 if r["progress"] != r["progress"] else r["progress"]
+        col = GR if r["ok"] else P
+        arcs += (f"<circle cx='100' cy='100' r='{rad}' fill='none' stroke='#F1EBE2' stroke-width='10'/>"
+                 f"<circle class='ring-arc' style='--d:{k * 60}ms' cx='100' cy='100' r='{rad}' fill='none' stroke='{col}' stroke-width='10' "
+                 f"stroke-linecap='round' stroke-dasharray='{circ * prog / 100:.1f} {circ:.1f}'/>"
+                 f"<text class='ring-lbl' style='--d:{k * 60 + 300}ms' x='100' y='{100 - rad + 3.2:.1f}' text-anchor='middle'>{k + 1}</text>")
+        st = "ok" if r["ok"] else "bad"
+        v = "-" if r["value"] != r["value"] else fmt_num(r["value"]) + r["unit"]
+        legend += (f"<div class='ring-item'><span class='ring-no {st}'>{k + 1}</span>"
+                   f"<div><div class='ring-name'>{r['name']}</div><div class='ring-note'>{r['note']}</div></div>"
+                   f"<div class='ring-val'>{v}<small>{'Tercapai' if r['ok'] else f'{fmt_num(prog, 0)}% dari target'}</small></div></div>")
+    svg = (f"<svg class='ring-svg' width='170' height='170' viewBox='0 0 200 200' role='img' "
+           f"aria-label='Capaian lima target KPI, cincin 1 terluar'>{arcs}</svg>")
+    return (f"<div class='ring-wrap'>{svg}<div class='ring-leg'>{legend}</div></div>"
+            f"<div class='sg-card-sub' style='margin-top:.5rem'>Cincin 1 = terluar. Hijau = target tercapai, maroon = perlu perhatian. "
+            f"Untuk KPI yang makin kecil makin baik, capaian = target dibagi nilai aktual.</div>")
+
+
+def table_html(headers, rows, aligns=None, cls=""):
+    """Tabel HTML sederhana bergaya SutanGrill. rows: list of list sel (HTML). aligns: 'r' untuk rata kanan."""
+    aligns = aligns or [""] * len(headers)
+    th = "".join(f"<th{' style=\'text-align:right\'' if a == 'r' else ''}>{h}</th>" for h, a in zip(headers, aligns))
+    body = ""
+    for k, r in enumerate(rows):
+        tds = ""
+        for c, a in zip(r, aligns):
+            if isinstance(c, tuple):  # (isi, kelas tambahan)
+                c, extra = c
+            else:
+                extra = ""
+            tds += f"<td class='{('num ' if a == 'r' else '') + extra}'>{c}</td>"
+        body += f"<tr style='animation-delay:{min(k, 12) * 30}ms'>{tds}</tr>"
+    if not rows:
+        body = f"<tr><td colspan='{len(headers)}' style='color:{TXT2}'>Tidak ada data untuk pilihan filter ini.</td></tr>"
+    return f"<table class='sg-table {cls}'><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table>"
+
+
+def mini_bar(value, cap, tone="bad"):
+    w = 0 if value != value else max(2, min(100, value / cap * 100))
+    return f"<div class='bar {tone}' style='margin:0;min-width:70px'><i style='width:{w:.0f}%'></i></div>"
+
+
+def stat_tiles(items):
+    """items: list of (ikon, angka, label)."""
+    out = "".join(f"<div class='tile' style='--d:{k * 50}ms'><div class='kpi-ico n'>{icon(ic, 20)}</div>"
+                  f"<div><b>{countup(v)}</b><span>{lab}</span></div></div>" for k, (ic, v, lab) in enumerate(items))
+    return f"<div class='tiles'>{out}</div>"

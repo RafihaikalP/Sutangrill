@@ -247,6 +247,7 @@ def style(fig, title=None, height=380, legend_top=False):
         font=dict(family=FONT_BODY, size=12, color=BRAND["neutral"]),
         height=height, margin=dict(l=50, r=55, t=60 if title else 20, b=45),
         hoverlabel=dict(bgcolor="#FFFFFF", font=dict(family=FONT_BODY, color=BRAND["neutral"])),
+        separators=",.",  # format Indonesia: koma desimal, titik ribuan
     )
     if legend_top:
         fig.update_layout(legend=dict(orientation="h", y=1.12, x=0))
@@ -263,6 +264,27 @@ def empty_fig(msg="Tidak ada data untuk pilihan filter ini"):
     return style(fig, height=300)
 
 
+HARI_PENDEK = {0: "Sen", 1: "Sel", 2: "Rab", 3: "Kam", 4: "Jum", 5: "Sab", 6: "Min"}
+TARGET_SHORT = {"prep": "≤ 10 menit", "delayed": "< 10%", "occupancy": "≥ 25%", "margin": "≥ 56%", "waste": "≤ 2,5%"}
+
+
+def tgl_id(d):
+    """Label tanggal Indonesia, mis. 'Sab, 04 Okt'."""
+    d = pd.Timestamp(d)
+    return f"{HARI_PENDEK[d.dayofweek]}, {d.day:02d} {BULAN[d.month]}"
+
+
+def id_date_axis(fig, dates):
+    """Ganti label sumbu tanggal Plotly (bawaan bahasa Inggris) dengan format Indonesia, satu label per 7 hari."""
+    ds = pd.to_datetime(pd.Series(sorted(pd.unique(pd.Series(dates))))).reset_index(drop=True)
+    if ds.empty:
+        return fig
+    step = 1 if len(ds) <= 10 else 7
+    ticks = ds.iloc[::step]
+    fig.update_xaxes(tickvals=ticks, ticktext=[f"{d.day} {BULAN[d.month]}" for d in ticks])
+    return fig
+
+
 def fig_rev_trend(F):
     d = F.it.groupby(["date", "cabang"]).net_line.sum().reset_index()
     if d.empty: return empty_fig()
@@ -270,9 +292,10 @@ def fig_rev_trend(F):
     for c in [x for x in BR_COLOR if x in d.cabang.unique()]:
         s = d[d.cabang == c]
         fig.add_trace(go.Scatter(x=s.date, y=s.net_line / 1e6, name=c, mode="lines",
-                                 line=dict(color=BR_COLOR[c], dash=BR_DASH[c], width=2.4),
-                                 hovertemplate="%{x|%a, %d %b}<br>Rp%{y:.1f} juta<extra>" + c + "</extra>"))
+                                 line=dict(color=BR_COLOR[c], dash=BR_DASH[c], width=2.4), customdata=[tgl_id(x) for x in s.date],
+                                 hovertemplate="%{customdata}<br>Rp%{y:.1f} juta<extra>" + c + "</extra>"))
     fig.update_yaxes(title="Pendapatan bersih (juta Rp)")
+    id_date_axis(fig, d.date)
     return style(fig, "Tren pendapatan harian per cabang", legend_top=True)
 
 
@@ -289,9 +312,10 @@ def fig_rev_category(F):
 def fig_order_mix(F):
     d = F.oc.groupby(["cabang", "order_type"]).size().reset_index(name="n")
     if d.empty: return empty_fig()
-    cols = {"Dine-in": BRAND["neutral"], "Takeaway": BRAND["muted"], "Delivery": "#C9B79C"}
-    fig = px.bar(d, x="cabang", y="n", color="order_type", barmode="group", color_discrete_map=cols,
-                 labels={"n": "Jumlah pesanan", "cabang": "", "order_type": "Jenis"})
+    fig = px.bar(d, x="cabang", y="n", color="order_type", barmode="group", color_discrete_map=MIX_COLOR,
+                 category_orders={"order_type": list(MIX_COLOR), "cabang": list(BR_COLOR)},
+                 labels={"n": "Jumlah pesanan", "cabang": "", "order_type": "Jenis"}, text="n")
+    fig.update_traces(textposition="outside", texttemplate="%{y:,.0f}", textfont_size=10)
     fig.update_layout(legend_title_text="")
     return style(fig, "Jenis pesanan per cabang", legend_top=True)
 
@@ -379,7 +403,7 @@ def fig_delay_branch(F):
     if g.empty: return empty_fig()
     fig = go.Figure(go.Bar(x=g.cabang, y=g.p, marker_color=[BRAND["primary"] if v >= 10 else BRAND["muted"] for v in g.p],
                            text=[pct(v) for v in g.p], textposition="outside"))
-    fig.add_hline(y=10, line_dash="dash", line_color=BRAND["neutral"], annotation_text="target < 10%")
+    fig.add_hline(y=10, line_dash="dash", line_color=BRAND["neutral"], annotation_text="target < 10%", annotation_position="top left")
     fig.update_yaxes(title="% pesanan terlambat", range=[0, max(30, g.p.max() * 1.25)])
     return style(fig, "Pesanan terlambat per cabang")
 
@@ -411,11 +435,16 @@ def fig_stock_level(F, item_name):
                                                                  used=("used_kg", "sum")).reset_index()
     if d.empty: return empty_fig()
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=d.date, y=d.stock, name="Stok akhir (kg)", mode="lines", line=dict(color=BRAND["neutral"], width=2.4)))
+    lab = [tgl_id(x) for x in d.date]
+    fig.add_trace(go.Scatter(x=d.date, y=d.stock, name="Stok akhir (kg)", mode="lines", line=dict(color=BRAND["neutral"], width=2.4),
+                             customdata=lab, hovertemplate="%{customdata}<br>Stok akhir %{y:.2f} kg<extra></extra>"))
     fig.add_trace(go.Scatter(x=d.date, y=d.reorder, name="Level pesan ulang (kg)", mode="lines",
-                             line=dict(color=BRAND["primary"], dash="dash", width=2)))
-    fig.add_trace(go.Bar(x=d.date, y=d.used, name="Pemakaian harian (kg)", marker_color=BRAND["grid"], opacity=.9))
-    fig.update_yaxes(title="kg")
+                             line=dict(color=BRAND["primary"], dash="dash", width=2),
+                             customdata=lab, hovertemplate="%{customdata}<br>Level pesan ulang %{y:.2f} kg<extra></extra>"))
+    fig.add_trace(go.Bar(x=d.date, y=d.used, name="Pemakaian harian (kg)", marker_color=BRAND["grid"], opacity=.9,
+                         customdata=lab, hovertemplate="%{customdata}<br>Pemakaian %{y:.2f} kg<extra></extra>"))
+    fig.update_yaxes(title="kg"); fig.update_xaxes(title="Tanggal")
+    id_date_axis(fig, d.date)
     return style(fig, f"Stok {item_name} (jumlah cabang terpilih)", legend_top=True)
 
 
@@ -426,7 +455,7 @@ def fig_margin_bar(F):
                            marker_color=[BRAND["primary"] if v else BRAND["muted"] for v in m.is_low_margin],
                            text=[pct(v) for v in m.margin_pct], textposition="outside",
                            hovertemplate="%{y}<br>Margin %{x:.1f}%<extra></extra>"))
-    fig.add_vline(x=25, line_dash="dash", line_color=BRAND["neutral"], annotation_text="25%")
+    fig.add_vline(x=25, line_dash="dash", line_color=BRAND["neutral"], annotation_text="batas 25%", annotation_position="bottom right")
     fig.update_xaxes(title="Margin kotor per porsi (%)", range=[0, 85])
     return style(fig, "Margin per menu (merah = di bawah 25%)", height=max(380, 22 * len(m) + 100))
 
@@ -496,6 +525,291 @@ def fig_table_use(F):
     if d.empty: return empty_fig()
     d["cabang"] = d.table_id.str[:3].map(SHORT)
     d = d.sort_values("n", ascending=False)
-    fig = px.bar(d, x="table_id", y="n", color="cabang", color_discrete_map=BR_COLOR,
+    fig = px.bar(d, x="table_id", y="n", color="cabang", color_discrete_map=BR_COLOR, pattern_shape="cabang",
+                 pattern_shape_map=BR_PATTERN, category_orders={"cabang": list(BR_COLOR)},
                  labels={"n": "Jumlah pesanan dine-in", "table_id": "Meja", "cabang": "Cabang"})
+    fig.update_traces(marker_pattern=dict(fillmode="overlay", fgcolor="#FFFFFF", size=6, solidity=.3))
     return style(fig, "Pemakaian tiap meja", legend_top=True)
+
+
+# ------------------------------------------- komponen ringkasan (Overview)
+BULAN = {1: "Jan", 2: "Feb", 3: "Mar", 4: "Apr", 5: "Mei", 6: "Jun", 7: "Jul", 8: "Agu", 9: "Sep", 10: "Okt", 11: "Nov", 12: "Des"}
+BR_PATTERN = {"Khatib Sulaiman": "", "Limau Manis": "/", "Pondok": "."}
+MIX_COLOR = {"Dine-in": BRAND["neutral"], "Takeaway": BRAND["muted"], "Delivery": BRAND["secondary"]}  # maroon disimpan untuk "masalah"
+
+
+def daily_series(F: Filtered) -> pd.DataFrame:
+    """Seri harian untuk sparkline kartu KPI (pendapatan, pesanan, waktu persiapan, % terlambat)."""
+    days = pd.date_range(F.d0, F.d1, freq="D")
+    rev = F.it.groupby("date").net_line.sum()
+    g = F.oc.groupby("date").agg(orders=("order_id", "count"), prep=("prep_minutes", "mean"), delayed=("is_delayed", "mean"))
+    out = pd.DataFrame(index=days)
+    out["revenue"] = rev.reindex(days).fillna(0)
+    out["orders"] = g.orders.reindex(days).fillna(0)
+    out["prep"] = g.prep.reindex(days)
+    out["delayed"] = g.delayed.reindex(days) * 100
+    return out
+
+
+def recent_change(s: pd.Series, n=7):
+    """Perubahan rata-rata n hari terakhir terhadap n hari sebelumnya (%), None bila data kurang."""
+    s = s.dropna()
+    if len(s) < 2 * n:
+        return None
+    a, b = s.iloc[-2 * n:-n].mean(), s.iloc[-n:].mean()
+    return (b - a) / a * 100 if a else None
+
+
+def order_mix(F: Filtered) -> pd.DataFrame:
+    g = F.oc.groupby("order_type").agg(n=("order_id", "count"), rev=("net_sales", "sum"))
+    g = g.reindex([t for t in ["Dine-in", "Takeaway", "Delivery"] if t in g.index])
+    g["share"] = g.n / g.n.sum() * 100
+    g["avg"] = g.rev / g.n
+    return g
+
+
+def fig_order_donut(F):
+    g = order_mix(F)
+    if g.empty: return empty_fig()
+    fig = go.Figure(go.Pie(labels=g.index, values=g.n, hole=.66, sort=False, direction="clockwise",
+                           marker=dict(colors=[MIX_COLOR[t] for t in g.index], line=dict(color="#FFFFFF", width=3)),
+                           texttemplate="%{percent:.0%}", textposition="outside",
+                           textfont=dict(size=12, color=BRAND["neutral"]),
+                           hovertemplate="%{label}<br>%{value:,.0f} pesanan (%{percent:.1%})<extra></extra>"))
+    fig.add_annotation(text=f"<b>{thousands(g.n.sum())}</b><br><span style='font-size:11px'>pesanan</span>",
+                       showarrow=False, font=dict(size=20, family=FONT_BODY, color=BRAND["neutral"]))
+    fig = style(fig, height=250)
+    fig.update_layout(showlegend=False, margin=dict(l=30, r=30, t=24, b=24), separators=",.")
+    return fig
+
+
+def week_buckets(F: Filtered, dates: pd.Series) -> pd.Series:
+    """Nomor minggu relatif terhadap awal filter (blok 7 hari)."""
+    return ((dates - F.d0).dt.days // 7).astype(int)
+
+
+def week_labels(F: Filtered) -> dict:
+    out = {}
+    days = pd.Series(pd.date_range(F.d0, F.d1, freq="D"))
+    for w, grp in days.groupby((days - F.d0).dt.days // 7):
+        a, b = grp.min(), grp.max()
+        lab = (f"{a.day} {BULAN[a.month]}" if a == b
+               else f"{a.day}-{b.day} {BULAN[b.month]}" if a.month == b.month
+               else f"{a.day} {BULAN[a.month]}-{b.day} {BULAN[b.month]}")
+        if len(grp) < 7:
+            lab += f" ({len(grp)} hari)"
+        out[int(w)] = lab
+    return out
+
+
+def fig_weekly_branch(F, metric="Pendapatan"):
+    if metric == "Pendapatan":
+        d = F.it.assign(w=week_buckets(F, F.it.date)).groupby(["w", "cabang"]).net_line.sum().div(1e6).reset_index(name="v")
+        ytitle, hov = "Pendapatan bersih (juta Rp)", "Rp%{y:.1f} juta"
+    else:
+        d = F.oc.assign(w=week_buckets(F, F.oc.date)).groupby(["w", "cabang"]).size().reset_index(name="v")
+        ytitle, hov = "Jumlah pesanan", "%{y:,.0f} pesanan"
+    if d.empty: return empty_fig()
+    d["minggu"] = d.w.map(week_labels(F))
+    fig = go.Figure()
+    for c in [x for x in BR_COLOR if x in d.cabang.unique()]:
+        s = d[d.cabang == c]
+        fig.add_trace(go.Bar(x=s.minggu, y=s.v, name=c,
+                             marker=dict(color=BR_COLOR[c], pattern=dict(shape=BR_PATTERN[c], fillmode="overlay", fgcolor="#FFFFFF", size=6, solidity=.3)),
+                             text=[f"{v:.0f}" for v in s.v], textposition="outside", textfont=dict(size=10),
+                             hovertemplate="%{x}<br>" + hov + "<extra>" + c + "</extra>"))
+    fig.update_layout(barmode="group", bargap=.28, bargroupgap=.08, separators=",.")
+    fig.update_yaxes(title=ytitle, range=[0, d.v.max() * 1.18])
+    fig.update_xaxes(title="Minggu (blok 7 hari dari awal filter)")
+    return style(fig, height=340, legend_top=True)
+
+
+def menu_priority(F: Filtered, sort="Margin terendah", n=8) -> pd.DataFrame:
+    """Menu dengan margin, porsi, laba, progres terhadap target margin 56%, dan status tindakan."""
+    u = F.it.groupby("menu_name").agg(porsi=("qty", "sum"), rev=("net_line", "sum"), fc=("line_food_cost", "sum"))
+    m = F.D.menu[F.D.menu.category.isin(F.cats)].set_index("menu_name")[["category", "margin_pct"]].join(u, how="inner")
+    if m.empty:
+        return m
+    m["laba"] = m.rev - m.fc
+    m["progress"] = (m.margin_pct / TARGETS["margin"][1] * 100).clip(upper=100)
+    m["status"] = np.select([m.margin_pct < 25, m.margin_pct < TARGETS["margin"][1]], ["Perlu tindakan", "Pantau"], "Aman")
+    col, asc = {"Margin terendah": ("margin_pct", True), "Porsi terbanyak": ("porsi", False), "Laba terbesar": ("laba", False)}[sort]
+    return m.sort_values(col, ascending=asc).head(n)
+
+
+def kpi_progress(K: dict) -> list:
+    """Capaian lima target KPI (0-100% dari target). KPI 'makin kecil makin baik': capaian = target / nilai."""
+    spec = [("Ketepatan waktu", 100 - K["delayed"], 90.0, "up", "target ≥ 90% tepat waktu"),
+            ("Okupansi meja", K["occupancy"], TARGETS["occupancy"][1], "up", "target ≥ 25%"),
+            ("Profit margin", K["margin"], TARGETS["margin"][1], "up", "target ≥ 56%"),
+            ("Pemborosan", K["waste"], TARGETS["waste"][1], "down", "target ≤ 2,5%"),
+            ("Waktu persiapan", K["prep"], TARGETS["prep"][1], "down", "target ≤ 10 menit")]
+    rows = []
+    for name, v, t, direction, note in spec:
+        if pd.isna(v) or (direction == "down" and v <= 0):
+            prog, ok = np.nan, False
+        else:
+            prog = min(100.0, v / t * 100 if direction == "up" else t / v * 100)
+            ok = v >= t if direction == "up" else v <= t
+        rows.append(dict(name=name, value=v, target=t, progress=prog, ok=ok, note=note,
+                         unit=" mnt" if name == "Waktu persiapan" else "%"))
+    return rows
+
+
+def fig_to_frame(fig) -> pd.DataFrame:
+    """Ubah data trace Plotly menjadi tabel panjang untuk diunduh dari menu titik tiga kartu."""
+    rows = []
+    for tr in fig.data:
+        name = getattr(tr, "name", None) or tr.type
+        if tr.type == "heatmap" and tr.z is not None:
+            z = np.asarray(tr.z, dtype=float)
+            xs = list(tr.x) if tr.x is not None else list(range(z.shape[1]))
+            ys = list(tr.y) if tr.y is not None else list(range(z.shape[0]))
+            rows += [dict(seri=name, x=xs[j], y=ys[i], nilai=z[i, j]) for i in range(z.shape[0]) for j in range(z.shape[1])]
+        elif tr.type == "pie":
+            rows += [dict(seri=name, x=lab, y=v) for lab, v in zip(tr.labels, tr.values)]
+        elif tr.type in ("scattermap", "scattermapbox"):
+            rows += [dict(seri=name, lat=a, lon=b) for a, b in zip(tr.lat, tr.lon)]
+        elif getattr(tr, "x", None) is not None and getattr(tr, "y", None) is not None:
+            rows += [dict(seri=name, x=x, y=y) for x, y in zip(tr.x, tr.y)]
+        elif getattr(tr, "y", None) is not None:
+            rows += [dict(seri=name, y=y) for y in tr.y]
+    return pd.DataFrame(rows)
+
+
+# ------------------------------------------------ modul Alerts (tabel rinci)
+def alert_delay_table(F: Filtered) -> pd.DataFrame:
+    g = F.oc.groupby(["cabang", "hour"]).agg(pesanan=("order_id", "count"), terlambat=("is_delayed", "mean")).reset_index()
+    g["terlambat"] = g.terlambat * 100
+    return g[(g.pesanan >= 10) & (g.terlambat > 20)].sort_values("terlambat", ascending=False)
+
+
+def alert_stock_table(F: Filtered) -> pd.DataFrame:
+    if F.inv.empty:
+        return pd.DataFrame()
+    last = F.inv.date.max()
+    cur = F.inv[(F.inv.date == last) & (F.inv.stock_end_kg < F.inv.reorder_level_kg)]
+    out = cur[["item_name", "cabang", "stock_end_kg", "reorder_level_kg"]].copy()
+    out["kurang_kg"] = out.reorder_level_kg - out.stock_end_kg
+    return out.sort_values("kurang_kg", ascending=False)
+
+
+def alert_waste_table(F: Filtered) -> pd.DataFrame:
+    if F.inv.empty:
+        return pd.DataFrame()
+    w = F.inv.groupby("item_name").agg(terbuang=("waste_val", "sum"), dipakai=("used_val", "sum"), kg=("waste_kg", "sum"))
+    w["persen"] = w.terbuang / w.dipakai * 100
+    return w.sort_values("persen", ascending=False).reset_index()
+
+
+# ------------------------------------------------------ modul Customers
+def fig_rating_dist(F):
+    if F.fb.empty: return empty_fig()
+    c = F.fb.rating.value_counts().reindex([1, 2, 3, 4, 5], fill_value=0)
+    share = c / c.sum() * 100
+    fig = go.Figure(go.Bar(x=[f"{i} bintang" for i in c.index], y=c.values,
+                           marker_color=[BRAND["primary"] if i <= 2 else BRAND["muted"] if i == 3 else BRAND["neutral"] for i in c.index],
+                           text=[f"{v:.0f}%" for v in share], textposition="outside",
+                           hovertemplate="%{x}: %{y} ulasan<extra></extra>"))
+    fig.update_yaxes(title="Jumlah ulasan", range=[0, c.max() * 1.2]); fig.update_xaxes(title="Rating")
+    return style(fig, height=330)
+
+
+PREP_BINS = [0, 10, 15, 20, 999]
+PREP_LABELS = ["< 10 mnt", "10-15 mnt", "15-20 mnt", "> 20 mnt"]
+
+
+def fig_rating_by_prep(F):
+    d = F.fb.merge(F.oc[["order_id", "prep_minutes"]], on="order_id")
+    if d.empty: return empty_fig()
+    d["kelompok"] = pd.cut(d.prep_minutes, PREP_BINS, labels=PREP_LABELS, right=False)
+    g = d.groupby("kelompok", observed=False).agg(r=("rating", "mean"), n=("rating", "count")).reset_index()
+    fig = go.Figure(go.Bar(x=g.kelompok.astype(str), y=g.r,
+                           marker_color=[BRAND["muted"], BRAND["muted"], BRAND["primary"], BRAND["primary"]],
+                           text=[f"{v:.2f}".replace(".", ",") if n else "-" for v, n in zip(g.r, g.n)], textposition="outside",
+                           customdata=g.n, hovertemplate="%{x}<br>Rating rata-rata %{y:.2f}<br>%{customdata} ulasan<extra></extra>"))
+    fig.update_yaxes(title="Rating rata-rata (1-5)", range=[1, 5.3]); fig.update_xaxes(title="Waktu persiapan pesanan")
+    return style(fig, height=330)
+
+
+def fig_top_areas(F, n=10):
+    g = F.o.merge(F.D.areas, on="area_id").groupby("area_name").agg(n=("order_id", "count")).n.sort_values().tail(n)
+    if g.empty: return empty_fig()
+    fig = go.Figure(go.Bar(y=g.index, x=g.values, orientation="h", marker_color=BRAND["muted"], text=[thousands(v) for v in g.values],
+                           textposition="outside", hovertemplate="%{y}: %{x} pesanan<extra></extra>"))
+    fig.update_xaxes(title="Jumlah pesanan", range=[0, g.max() * 1.2])
+    return style(fig, height=380)
+
+
+def fig_payment(F):
+    g = F.oc.payment_method.value_counts().sort_values()
+    if g.empty: return empty_fig()
+    share = g / g.sum() * 100
+    fig = go.Figure(go.Bar(y=g.index, x=g.values, orientation="h",
+                           marker_color=[BRAND["grid"] if i == "Tidak diketahui" else BRAND["neutral"] for i in g.index],
+                           text=[f"{thousands(v)} ({pct(s, 0)})" for v, s in zip(g.values, share)], textposition="outside",
+                           hovertemplate="%{y}: %{x} pesanan<extra></extra>"))
+    fig.update_xaxes(title="Jumlah pesanan", range=[0, g.max() * 1.35])
+    return style(fig, height=330)
+
+
+def top_comments(F, sort="Paling sering", n=8) -> pd.DataFrame:
+    d = F.fb[F.fb.comment.notna() & (F.fb.comment.astype(str).str.strip() != "")]
+    g = d.groupby("comment").agg(jumlah=("rating", "count"), rating=("rating", "mean"))
+    if sort == "Rating terendah":
+        return g.sort_values(["rating", "jumlah"], ascending=[True, False]).head(n)
+    return g.sort_values("jumlah", ascending=False).head(n)
+
+
+# -------------------------------------------------------- modul Branches
+def branch_scorecard(F: Filtered) -> pd.DataFrame:
+    rows = []
+    for bid in F.branch_ids:
+        sub = apply_filters(F.D, F.d0, F.d1, [bid], F.cats)
+        if sub.empty:
+            continue
+        k = compute_kpis(sub)
+        rows.append(dict(cabang=SHORT[bid], pendapatan=k["revenue"], pesanan=k["orders"],
+                         aov=sub.oc.net_sales.mean(), margin=k["margin"], prep=k["prep"], terlambat=k["delayed"],
+                         rating=sub.fb.rating.mean(), okupansi=k["occupancy"], pemborosan=k["waste"]))
+    return pd.DataFrame(rows)
+
+
+def fig_branch_weekday(F):
+    d = F.oc.groupby(["cabang", "hari", "date"]).size().groupby(["cabang", "hari"]).mean().reset_index(name="n")
+    if d.empty: return empty_fig()
+    fig = go.Figure()
+    for c in [x for x in BR_COLOR if x in d.cabang.unique()]:
+        s = d[d.cabang == c].set_index("hari").reindex(HARI_URUT)
+        fig.add_trace(go.Scatter(x=s.index, y=s.n, name=c, mode="lines+markers",
+                                 line=dict(color=BR_COLOR[c], dash=BR_DASH[c], width=2.4), marker=dict(size=7),
+                                 hovertemplate="%{x}<br>%{y:.1f} pesanan/hari<extra>" + c + "</extra>"))
+    fig.update_yaxes(title="Rata-rata pesanan per hari"); fig.update_xaxes(title="Hari")
+    return style(fig, height=360, legend_top=True)
+
+
+def fig_branch_hour(F):
+    d = F.oc.groupby(["cabang", "hour"]).size().div(F.n_days).reset_index(name="n")
+    if d.empty: return empty_fig()
+    fig = go.Figure()
+    for x0 in (12, 18):
+        fig.add_vrect(x0=x0 - .5, x1=x0 + 1.5, fillcolor=BRAND["grid"], opacity=.45, line_width=0, layer="below")
+    for c in [x for x in BR_COLOR if x in d.cabang.unique()]:
+        s = d[d.cabang == c]
+        fig.add_trace(go.Scatter(x=s.hour, y=s.n, name=c, mode="lines",
+                                 line=dict(color=BR_COLOR[c], dash=BR_DASH[c], width=2.4),
+                                 hovertemplate="Pukul %{x}.00<br>%{y:.1f} pesanan/hari<extra>" + c + "</extra>"))
+    fig.update_yaxes(title="Rata-rata pesanan per hari"); fig.update_xaxes(title="Jam (area abu = jam sibuk)", dtick=1)
+    return style(fig, height=360, legend_top=True)
+
+
+def fig_branch_aov(F):
+    g = F.oc.groupby(["cabang", "order_type"]).net_sales.mean().div(1000).reset_index(name="v")
+    if g.empty: return empty_fig()
+    fig = go.Figure()
+    for t in [x for x in MIX_COLOR if x in g.order_type.unique()]:
+        s = g[g.order_type == t]
+        fig.add_trace(go.Bar(x=s.cabang, y=s.v, name=t, marker_color=MIX_COLOR[t], text=[f"{v:.0f}" for v in s.v],
+                             textposition="outside", hovertemplate="%{x}<br>" + t + ": Rp%{y:.0f} ribu<extra></extra>"))
+    fig.update_layout(barmode="group"); fig.update_yaxes(title="Nilai pesanan rata-rata (ribu Rp)", range=[0, g.v.max() * 1.2])
+    return style(fig, height=360, legend_top=True)
