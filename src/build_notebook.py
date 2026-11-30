@@ -21,12 +21,12 @@ Notebook ini menjawab pertanyaan bisnis PB-01 sampai PB-12 (Bab I.5) dengan 2 vi
 | K2 | Kualitatif | Diagram alur proses pesanan (berisi data) | PB-04 |
 | V1 | Kuantitatif | Histogram dan KDE waktu persiapan | PB-04 |
 | V2 | Kuantitatif | Box plot waktu persiapan per stasiun | PB-05 |
-| V3 | Kuantitatif | Heatmap pesanan terlambat per jam dan hari | PB-03, PB-04 |
+| V3 | Kuantitatif | Jam lingkar persentase pesanan terlambat per jam, per cabang | PB-03, PB-04 |
 | V4 | Kuantitatif | Bar chart margin per menu | PB-09 |
 | V5 | Kuantitatif | Scatter plot harga vs margin | PB-10 |
 | V6 | Kuantitatif | Line chart pendapatan harian per cabang (Plotly) | PB-01, PB-02 |
 | V7 | Kuantitatif | Bar chart pemborosan dan stok tidak cukup | PB-07, PB-08 |
-| V8 | Kuantitatif | Heatmap okupansi meja per jam | PB-06 |
+| V8 | Kuantitatif | Jam lingkar okupansi meja per jam, per cabang | PB-06 |
 | G1 | Geografis | Peta asal pelanggan (Plotly) | PB-11 |
 """)
 
@@ -38,7 +38,6 @@ import numpy as np
 import pandas as pd
 import matplotlib as mpl
 import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyBboxPatch
 import seaborn as sns
 import plotly.express as px
@@ -72,7 +71,27 @@ def save(fig, name):
     print("tersimpan:", f"reports/figures/{name}.png")
 def insight(text): display(Markdown(text))
 
-CREAM_TO_MAROON = LinearSegmentedColormap.from_list("cm", ["#FAF6F0", "#F0C9A5", BRAND["secondary"], BRAND["primary"]])
+JAM = list(range(10, 22))  # jam operasional 10.00-21.59
+
+def jam_lingkar(ax, values, colors, ref, ref_label, big, small, title, rmax, label_min=None):
+    """Diagram jam dinding: 12.00 di atas, searah jarum jam, satu batang per jam (dipakai V3 dan V8)."""
+    v = values.reindex(JAM).fillna(0)
+    hole = rmax * 0.42
+    th = np.deg2rad([((h - 12) % 12) * 30 for h in JAM])
+    ax.set_theta_zero_location("N"); ax.set_theta_direction(-1)
+    ax.bar(th, v.values, width=np.deg2rad(26), bottom=hole, color=colors, edgecolor="#FFFFFF", linewidth=1.5, zorder=3)
+    ring = np.linspace(0, 2 * np.pi, 240)
+    ax.plot(ring, [hole + ref] * len(ring), ls="--", lw=1.3, color=BRAND["neutral"], zorder=4)
+    for t, h, x in zip(th, JAM, v.values):
+        if label_min is not None and x >= label_min:
+            ax.text(t, hole + x + rmax * 0.07, pct(x, 0), ha="center", va="center", fontsize=8.5, fontweight="bold", zorder=5)
+    ax.set_xticks(th); ax.set_xticklabels([f"{h:02d}.00" for h in JAM], fontsize=8.5)
+    ax.set_yticks([]); ax.set_ylim(0, hole + rmax * 1.12)
+    ax.spines["polar"].set_visible(False); ax.grid(color=BRAND["grid"], lw=0.8)
+    ax.set_facecolor("#FFFFFF")
+    ax.text(0, 0, big, ha="center", va="center", fontsize=15, fontweight="bold", zorder=6)
+    ax.text(np.pi, hole * 0.38, small, ha="center", va="center", fontsize=8, color="#6B655C", zorder=6)
+    ax.set_title(title, loc="center", fontsize=12, pad=14)
 ''')
 
 md("## 1. Memuat dan Menggabungkan Data")
@@ -103,7 +122,7 @@ print(f"orders {len(orders):,} | order_items {len(items):,} | inventory {len(inv
 md("""
 ## 2. Visualisasi Kualitatif
 ### K1. Word Cloud Ulasan Pelanggan
-**Pertanyaan bisnis (PB-12):** apa pujian dan keluhan utama pelanggan, dan apakah keluhan berkaitan dengan keterlambatan?
+**Pertanyaan bisnis (PB-12):** apa pujian dan keluhan utama pelanggan, dan apakah keluhan berkaitan dengan keterlambatan?  
 
 **Alasan memilih word cloud:** data ulasan berupa teks bebas sehingga tidak dapat dihitung langsung. Word cloud memberi gambaran cepat tema dominan.
 Ulasan dipisah menjadi dua panel (rating 4-5 dan rating 1-3) dengan **judul yang menjelaskan isinya**, sehingga tidak bergantung pada warna saja.
@@ -147,7 +166,7 @@ Keluhan terbanyak: {"; ".join(f'"{k}" ({v}x)' for k, v in top_c.items())}.
 # ------------------------------------------------------------------ K2
 md("""
 ### K2. Diagram Alur Proses Pesanan hingga Umpan Balik
-**Pertanyaan bisnis (PB-04):** di tahap mana proses pesanan menjadi hambatan?
+**Pertanyaan bisnis (PB-04):** di tahap mana proses pesanan menjadi hambatan?  
 
 **Alasan:** diagram alur memperlihatkan urutan proses dan lokasi masalah. Setiap kotak diberi angka dari data agar diagram bukan sekadar ilustrasi;
 tahap yang bermasalah diberi **garis tebal maroon dan label "HAMBATAN"** (tidak hanya warna).
@@ -252,29 +271,41 @@ jauh di atas stasiun {med.index[-1]} (median {num(med.iloc[-1])} menit). Item gr
 
 # ------------------------------------------------------------------ V3
 md("""
-### V3. Heatmap Persentase Pesanan Terlambat per Jam dan Hari
-**Pertanyaan bisnis (PB-03, PB-04):** pada kombinasi jam dan hari mana keterlambatan terjadi?  
-**Alasan:** dua dimensi kategorikal (jam x hari) dengan satu ukuran (persentase terlambat) paling mudah dibaca sebagai heatmap; angka ditulis di sel agar tidak hanya bergantung pada warna.
+### V3. Jam Lingkar Persentase Pesanan Terlambat per Jam dan Cabang
+**Pertanyaan bisnis (PB-03, PB-04):** pada jam berapa dan di cabang mana keterlambatan terjadi?  
+**Alasan:** jam operasional bersifat melingkar, sehingga diagram jam dinding (12.00 di atas, searah jarum jam) langsung terbaca sebagai "pukul berapa"
+tanpa perlu membaca grid angka seperti heatmap. Tiga panel kecil (satu per cabang) dengan skala sama memudahkan perbandingan antarcabang.
+Warna bermakna (maroon > 20%, emas 10-20%, abu < 10%), lingkaran putus-putus adalah target 10%, dan jam di atas 20% diberi label angka
+agar tidak hanya bergantung pada warna.
 """)
 code('''
-pv = orders.pivot_table(index="hour", columns="hari", values="is_delayed", aggfunc="mean")[HARI_URUT] * 100
-cn = orders.pivot_table(index="hour", columns="hari", values="order_id", aggfunc="count")[HARI_URUT]
-fig, ax = plt.subplots(figsize=(10, 6))
-sns.heatmap(pv, annot=True, fmt=".0f", cmap=CREAM_TO_MAROON, vmin=0, vmax=max(40, pv.max().max()),
-            linewidths=1, linecolor=BRAND["bg"], cbar_kws={"label": "% pesanan > 15 menit"}, ax=ax)
-ax.set_xlabel(""); ax.set_ylabel("Jam pesanan masuk"); ax.grid(False); ax.tick_params(axis="y", rotation=0)
-ax.set_title("Keterlambatan terkonsentrasi pada jam makan siang dan makan malam")
-plt.tight_layout(); save(fig, "V3_heatmap_keterlambatan"); plt.show()
+from matplotlib.patches import Patch
+from matplotlib.lines import Line2D
+late = orders.groupby(["cabang", "hour"]).agg(p=("is_delayed", "mean"), n=("order_id", "count")).reset_index()
+late["p"] *= 100
+rmax = max(40, late.p.max() * 1.05)
+fig, axes = plt.subplots(1, 3, figsize=(15, 5.6), subplot_kw=dict(projection="polar"))
+for ax, c in zip(axes, SHORT.values()):
+    v = late[late.cabang == c].set_index("hour").p
+    cols = [BRAND["primary"] if x > 20 else BRAND["secondary"] if x >= 10 else BRAND["muted"] for x in v.reindex(JAM).fillna(0)]
+    jam_lingkar(ax, v, cols, ref=10, ref_label="target 10%", big=pct(orders[orders.cabang == c].is_delayed.mean() * 100),
+                small="terlambat", title=c, rmax=rmax, label_min=20)
+fig.legend(handles=[Patch(color=BRAND["primary"], label="> 20% terlambat"), Patch(color=BRAND["secondary"], label="10-20%"),
+                    Patch(color=BRAND["muted"], label="< 10%"), Line2D([], [], ls="--", color=BRAND["neutral"], label="target 10%")],
+           loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, -0.02))
+fig.suptitle("Keterlambatan memuncak pada jam makan siang (12-13) dan makan malam (18-19), terparah di Limau Manis",
+             x=0.01, ha="left", fontsize=15, fontweight="bold")
+plt.tight_layout(rect=(0, 0.05, 1, 0.97)); save(fig, "V3_jam_lingkar_keterlambatan"); plt.show()
 ''')
 code('''
-ok = pv.where(cn >= 15)
-mx = ok.stack().sort_values(ascending=False)
-(h_, d_), v_ = mx.index[0], mx.iloc[0]
+w_ = late[late.n >= 15].sort_values("p", ascending=False).iloc[0]
+hot = late[(late.n >= 10) & (late.p > 20)]
 insight(f"""
 **Insight:** keterlambatan pada jam sibuk (12-13 dan 18-19) mencapai **{pct(orders[orders.is_peak].is_delayed.mean()*100)}** dibanding
-**{pct(orders[~orders.is_peak].is_delayed.mean()*100)}** di luar jam sibuk. Sel terburuk (minimal 15 pesanan): **{d_} pukul {h_}.00 sebesar {pct(v_,0)}**.
+**{pct(orders[~orders.is_peak].is_delayed.mean()*100)}** di luar jam sibuk. Kombinasi terburuk (minimal 15 pesanan): **{w_.cabang} pukul {int(w_.hour)}.00 sebesar {pct(w_.p,0)}**.
+Ada {len(hot)} kombinasi cabang-jam di atas 20% (aturan Kitchen Delay Alert), {int((hot.cabang == "Limau Manis").sum())} di antaranya di Limau Manis.
 
-**Aksi:** geser jadwal staf grill ke jam 11.30-14.00 dan 17.30-20.00, terutama pada hari dengan sel gelap.
+**Aksi:** geser jadwal staf grill ke jam 11.30-14.00 dan 17.30-20.00, dimulai dari cabang dengan batang maroon terbanyak.
 """)
 ''')
 
@@ -412,9 +443,11 @@ insight(f"""
 
 # ------------------------------------------------------------------ V8
 md("""
-### V8. Heatmap Okupansi Meja per Jam dan Cabang
+### V8. Jam Lingkar Okupansi Meja per Jam dan Cabang
 **Pertanyaan bisnis (PB-06):** kapan meja penuh dan kapan menganggur di tiap cabang?  
-**Alasan:** okupansi adalah ukuran per jam per cabang sehingga heatmap menampilkan seluruh pola dalam satu pandangan.
+**Alasan:** okupansi adalah ukuran per jam, sehingga diagram jam dinding memperlihatkan "kapan ramai, kapan sepi" dalam satu pandangan.
+Tiga panel per cabang dengan skala sama; batang hijau berarti jam tersebut mencapai target okupansi 25% (lingkaran putus-putus),
+dan jam yang mencapai target diberi label angka.
 """)
 code('''
 dine = orders[(orders.order_type == "Dine-in")].dropna(subset=["table_duration_min"])
@@ -430,12 +463,19 @@ occ = pd.DataFrame(rows, columns=["branch_id", "hour", "m"]).groupby(["branch_id
 cap = br.set_index("branch_id").total_tables * 60 * orders.date.nunique()
 occ_pct = occ.div(cap, axis=1) * 100
 occ_pct.columns = [SHORT[c] for c in occ_pct.columns]
-fig, ax = plt.subplots(figsize=(11, 3.6))
-sns.heatmap(occ_pct.T, annot=True, fmt=".0f", cmap=CREAM_TO_MAROON, linewidths=1, linecolor=BRAND["bg"],
-            cbar_kws={"label": "Okupansi (%)"}, ax=ax)
-ax.set_xlabel("Jam"); ax.set_ylabel(""); ax.grid(False); ax.tick_params(axis="y", rotation=0)
-ax.set_title("Okupansi meja memuncak saat makan siang dan malam; sisanya banyak meja kosong")
-plt.tight_layout(); save(fig, "V8_heatmap_okupansi"); plt.show()
+rmax = max(45, occ_pct.max().max() * 1.05)
+fig, axes = plt.subplots(1, 3, figsize=(15, 5.6), subplot_kw=dict(projection="polar"))
+for ax, c in zip(axes, SHORT.values()):
+    v = occ_pct[c]
+    cols = [BRAND["success"] if x >= 25 else BRAND["muted"] for x in v.reindex(JAM).fillna(0)]
+    jam_lingkar(ax, v, cols, ref=25, ref_label="target 25%", big=pct(v.reindex(JAM).fillna(0).mean()),
+                small="rata-rata", title=c, rmax=rmax, label_min=25)
+fig.legend(handles=[Patch(color=BRAND["success"], label="mencapai target (>= 25%)"), Patch(color=BRAND["muted"], label="di bawah target"),
+                    Line2D([], [], ls="--", color=BRAND["neutral"], label="target 25%")],
+           loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.02))
+fig.suptitle("Meja hanya ramai saat makan siang dan malam; di luar itu banyak meja kosong",
+             x=0.01, ha="left", fontsize=15, fontweight="bold")
+plt.tight_layout(rect=(0, 0.05, 1, 0.97)); save(fig, "V8_jam_lingkar_okupansi"); plt.show()
 ''')
 code('''
 peak = occ_pct.max().sort_values(ascending=False)
