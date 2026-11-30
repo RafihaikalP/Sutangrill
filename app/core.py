@@ -25,7 +25,6 @@ BR_COLOR = {"Khatib Sulaiman": BRAND["primary"], "Limau Manis": BRAND["secondary
 BR_DASH = {"Khatib Sulaiman": "solid", "Limau Manis": "dash", "Pondok": "dot"}
 FONT_BODY = "Plus Jakarta Sans, Segoe UI, Arial, sans-serif"
 FONT_HEAD = "Fraunces, Georgia, serif"
-HEAT = [[0, "#FBF3E8"], [0.35, "#F0C9A5"], [0.65, BRAND["secondary"]], [1, BRAND["primary"]]]
 
 # Target KPI (usulan, Bab I.6): arah "up" = makin tinggi makin baik, "down" = makin rendah makin baik
 TARGETS = {
@@ -320,15 +319,6 @@ def fig_order_mix(F):
     return style(fig, "Jenis pesanan per cabang", legend_top=True)
 
 
-def fig_orders_heat(F):
-    p = F.oc.pivot_table(index="hour", columns="hari", values="order_id", aggfunc="count").reindex(columns=HARI_URUT)
-    if p.empty: return empty_fig()
-    fig = go.Figure(go.Heatmap(z=p.values, x=p.columns, y=p.index, colorscale=HEAT, texttemplate="%{z:.0f}",
-                               colorbar=dict(title="Pesanan"), hovertemplate="%{x}, pukul %{y}.00<br>%{z} pesanan<extra></extra>"))
-    fig.update_yaxes(title="Jam", autorange="reversed", dtick=1)
-    return style(fig, "Jumlah pesanan per jam dan hari", height=460)
-
-
 def fig_origin_map(F):
     g = (F.o.merge(F.D.areas, on="area_id").groupby(["area_name", "latitude", "longitude", "area_type"])
          .agg(pesanan=("order_id", "count"), pendapatan=("net_sales", "sum")).reset_index())
@@ -386,16 +376,6 @@ def fig_station_box(F):
     fig.add_hline(y=LATE_MIN, line_dash="dash", line_color=BRAND["neutral"])
     fig.update_yaxes(title="Waktu persiapan item (menit)")
     return style(fig, "Waktu persiapan per stasiun dapur")
-
-
-def fig_delay_heat(F):
-    p = F.oc.pivot_table(index="hour", columns="hari", values="is_delayed", aggfunc="mean").reindex(columns=HARI_URUT) * 100
-    if p.empty: return empty_fig()
-    fig = go.Figure(go.Heatmap(z=p.values, x=p.columns, y=p.index, colorscale=HEAT, zmin=0, zmax=max(40, np.nanmax(p.values)),
-                               texttemplate="%{z:.0f}", colorbar=dict(title="% terlambat"),
-                               hovertemplate="%{x}, pukul %{y}.00<br>%{z:.1f}% terlambat<extra></extra>"))
-    fig.update_yaxes(title="Jam", autorange="reversed", dtick=1)
-    return style(fig, "Persentase pesanan terlambat per jam dan hari", height=460)
 
 
 def fig_delay_branch(F):
@@ -495,18 +475,6 @@ def fig_top_profit(F, n=10):
                            text=[f"Rp{v:.1f} jt" for v in g.gp], textposition="outside"))
     fig.update_xaxes(title="Laba kotor (juta Rp)", range=[0, g.gp.max() * 1.3])
     return style(fig, f"{n} menu penyumbang laba kotor terbesar", height=420)
-
-
-def fig_occ_heat(F):
-    if F.occ.empty: return empty_fig()
-    cap = F.D.branches.set_index("branch_id").total_tables * 60 * F.n_days
-    p = F.occ.groupby(["branch_id", "hour"]).minutes.sum().unstack(0)
-    p = p.div(cap.reindex(p.columns), axis=1) * 100
-    p.columns = [SHORT[c] for c in p.columns]
-    fig = go.Figure(go.Heatmap(z=p.T.values, x=p.index, y=p.columns, colorscale=HEAT, texttemplate="%{z:.0f}",
-                               colorbar=dict(title="Okupansi %"), hovertemplate="%{y}, pukul %{x}.00<br>%{z:.1f}%<extra></extra>"))
-    fig.update_xaxes(title="Jam", dtick=1)
-    return style(fig, "Okupansi meja per jam dan cabang", height=300)
 
 
 def fig_table_duration(F):
@@ -840,8 +808,8 @@ def clock_fig(values, colors, hover, center_top, center_mid, center_bot, ref=Non
                    angularaxis=dict(type="category", categoryorder="array", categoryarray=JAM_LABEL,
                                     direction="clockwise", rotation=150, tickfont=dict(size=11, color=BRAND["neutral"]),
                                     gridcolor=BRAND["grid"], linecolor=BRAND["grid"]),
-                   radialaxis=dict(range=[0, top], showline=False, gridcolor=BRAND["grid"], tickfont=dict(size=9, color="#6B655C"),
-                                   angle=105, tickangle=105, nticks=4, ticksuffix=suffix)),
+                   radialaxis=dict(range=[0, top], showline=False, gridcolor=BRAND["grid"], showticklabels=False,
+                                   nticks=4, ticksuffix=suffix)),  # nilai lewat hover + angka di tengah
         showlegend=ref is not None, legend=dict(orientation="h", y=-0.06, x=.5, xanchor="center"),
         annotations=[dict(text=f"<span style='font-size:10px;color:#6B655C'>{center_top}</span><br><b>{center_mid}</b><br>"
                                f"<span style='font-size:10px;color:#6B655C'>{center_bot}</span>",
