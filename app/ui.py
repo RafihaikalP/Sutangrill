@@ -300,8 +300,131 @@ div[class*="st-key-card_"]:has([aria-label="Close fullscreen"]):hover {{ transfo
   *, *::before, *::after {{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }}
   .kpi:hover, div[class*="st-key-card_"]:hover, .ins-wrap:hover {{ transform:none !important; }}
 }}
+/* ---------- bilah atas (container Streamlit) ---------- */
+div.st-key-topbar {{ background:#FFFFFF; border:1px solid {LINE}; border-radius:16px; padding:.45rem .6rem .45rem 1rem; margin:0 0 .9rem;
+   gap:.6rem; animation:sg-fade 300ms ease-out both; }}
+div.st-key-topbar [data-testid="stMarkdownContainer"] {{ margin-bottom:0 !important; }}
+div.st-key-bell div[data-testid="stPopover"] button, div.st-key-prefs div[data-testid="stPopover"] button,
+div.st-key-theme_btn div.stButton button {{ width:38px; height:38px; min-height:38px; padding:0; border-radius:10px;
+   background:{BG}; border:1px solid {LINE}; color:{N}; justify-content:center; position:relative; }}
+div.st-key-bell div[data-testid="stPopover"] button:hover, div.st-key-prefs div[data-testid="stPopover"] button:hover,
+div.st-key-theme_btn div.stButton button:hover {{ border-color:{GOLD_LINE}; color:{N}; background:{BG}; }}
+div.st-key-bell button span[role="img"], div.st-key-prefs button span[role="img"], div.st-key-theme_btn button span[role="img"],
+div.st-key-theme_btn button [data-testid="stIconMaterial"] {{ font-size:1.3rem !important; line-height:1; color:inherit; }}
+div.st-key-bell button div[aria-hidden="true"], div.st-key-prefs button div[aria-hidden="true"] {{ display:none; }}
+div.st-key-bell button [data-testid="stMarkdownContainer"] p, div.st-key-prefs button [data-testid="stMarkdownContainer"] p,
+div.st-key-theme_btn button [data-testid="stMarkdownContainer"] p {{ margin:0; line-height:1; color:inherit; }}
+.bell-item {{ background:{BG}; border-left:4px solid {P}; border-radius:10px; padding:.5rem .65rem .45rem; margin:.1rem 0 0; }}
+.bell-item.ok {{ border-left-color:{GR}; }}
+.bell-title {{ font-weight:700; font-size:.84rem; color:{N}; margin-top:.25rem; line-height:1.3; }}
+.bell-mod {{ font-size:.72rem; color:{TXT2}; margin-top:.15rem; }}
+.sg-pref-note {{ font-size:.72rem; color:{TXT2}; line-height:1.45; margin-top:.3rem; max-width:260px; }}
+.sg-scroll {{ max-height:380px; overflow:auto; border-radius:10px; }}
+.sg-scroll .sg-table td {{ white-space:nowrap; }}
+[data-testid="stMultiSelect"] div[role="group"], [data-testid="stSelectbox"] div[role="group"],
+[data-testid="stDateInputField"], [data-testid="stDateInputField"] > div {{ background:{BG} !important; border-color:{LINE} !important; border-radius:10px; }}
+[data-testid="stSelectbox"] div[role="group"], [data-testid="stDateInputField"] input,
+[data-testid="stDateInputField"] span {{ color:{N} !important; -webkit-text-fill-color:{N}; }}
+div[class*="st-key-bell_go_"] button {{ background:transparent !important; border:none !important; padding:.1rem 0 .3rem .15rem; min-height:0;
+   color:{P} !important; font-weight:700; font-size:.8rem; }}
+div[class*="st-key-bell_go_"] button p {{ font-size:.8rem; color:inherit !important; }}
+div[class*="st-key-bell_go_"] button:hover {{ text-decoration:underline; }}
+.spark {{ background:{BG}; height:var(--spark-h, 34px); }}
+.spark.t-n {{ --sk:{N}; --skf:{N_SOFT}; }} .spark.t-bad {{ --sk:{P}; --skf:{P_SOFT}; }} .spark.t-ok {{ --sk:{GR}; --skf:{GR_SOFT}; }}
 </style>
 """
+
+# ------------------------------------------------------------------ tema terang / gelap
+# Warna di CSS di atas dipetakan ke variabel CSS sehingga satu stylesheet melayani dua tema.
+_VAR_MAP = [
+    ("color:#231F20", "color:var(--sg-ink)"), ("color:#6B655C", "color:var(--sg-text2)"),
+    ("background:#FAF6F0", "background:var(--sg-bg)"), ("background:#FFFFFF", "background:var(--sg-card)"),
+    ("background:#FFF;", "background:var(--sg-card);"),
+    ("color:#9E1B1E", "color:var(--sg-p-text)"), ("color:#2E6F40", "color:var(--sg-gr-text)"), ("color:#8A4B0B", "color:var(--sg-g-text)"),
+    ("--sk:#9E1B1E", "--sk:var(--sg-p-text)"), ("--sk:#2E6F40", "--sk:var(--sg-gr-text)"), ("--sk:#231F20", "--sk:var(--sg-ink)"),
+    ("#F5E6E2", "var(--sg-p-soft)"), ("#DDEBDF", "var(--sg-gr-soft)"), ("#FBEBD6", "var(--sg-g-soft)"), ("#EEE9E1", "var(--sg-n-soft)"),
+    ("#E8E1D6", "var(--sg-line)"), ("#F1ECE4", "var(--sg-line2)"), ("#EEE7DC", "var(--sg-track)"),
+    ("color:#4A4446", "color:var(--sg-text2)"), ("color:#3A3436", "color:var(--sg-ink)"), ("color:#4A3415", "color:var(--sg-note-text)"),
+    ("rgba(35,31,32,.06)", "var(--sg-shadow)"), ("border:2px solid #FFF", "border:2px solid var(--sg-card)"),
+    ('section[data-testid="stSidebar"] { background:#231F20;', 'section[data-testid="stSidebar"] { background:var(--sg-side);'),
+    ('[aria-checked="true"] { background:#231F20 !important;', '[aria-checked="true"] { background:var(--sg-seg-active) !important;'),
+    ("background:#231F20; color:#FFF; font-weight:700; font-size:.78rem;", "background:var(--sg-avatar); color:#FFF; font-weight:700; font-size:.78rem;"),
+]
+
+
+def _themeable(css):
+    import re as _re
+    for a, b in _VAR_MAP:
+        css = css.replace(a, b)
+    css = _re.sub(r"(\.ins-action \{[^}]*?)background:#231F20", r"\1background:var(--sg-action)", css)
+    # chip logo di sidebar tetap krem agar logo terbaca di kedua tema
+    css = css.replace(".sg-brand .chip { background:var(--sg-bg);", ".sg-brand .chip { background:#FAF6F0;")
+    return css
+
+
+CSS = _themeable(CSS)
+
+_LIGHT = dict(bg="#FAF6F0", card="#FFFFFF", ink="#231F20", text2="#6B655C", line="#E8E1D6", line2="#F1ECE4", track="#EEE7DC",
+              p_text="#9E1B1E", gr_text="#2E6F40", g_text="#8A4B0B", p_soft="#F5E6E2", gr_soft="#DDEBDF", g_soft="#FBEBD6",
+              n_soft="#EEE9E1", note_text="#4A3415", side="#231F20", action="#231F20", seg_active="#231F20", avatar="#231F20",
+              ring_track="#F1EBE2", shadow="rgba(35,31,32,.06)")
+# Gelap: semua pasangan teks/latar >= 4,5:1 (lihat tabel kontras di laporan)
+_DARK = dict(bg="#171314", card="#221D1E", ink="#F2ECE3", text2="#B9AFA3", line="#3A3234", line2="#2E2729", track="#3A3234",
+             p_text="#F28B8D", gr_text="#8BD0A2", g_text="#F2C08A", p_soft="#3E2326", gr_soft="#1E3527", g_soft="#3B2C19",
+             n_soft="#322B2D", note_text="#F2DFC4", side="#0F0C0D", action="#0F0C0D", seg_active="#5A4E50", avatar="#5A4E50",
+             ring_track="#3A3234", shadow="rgba(0,0,0,.35)")
+THEME_COLORS = {"light": _LIGHT, "dark": _DARK}
+
+_DARK_NATIVE = """
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"], header[data-testid="stHeader"] { background:var(--sg-bg) !important; }
+.stApp, [data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p, [data-testid="stCaptionContainer"],
+[data-testid="stWidgetLabel"], [data-testid="stAlertContainer"] p { color:var(--sg-ink); }
+div[data-baseweb="select"] > div, div[data-baseweb="input"] > div, div[data-baseweb="input"] input,
+div[data-baseweb="select"] input { color:var(--sg-ink) !important; -webkit-text-fill-color:var(--sg-ink); }
+div[data-baseweb="select"] svg, div[data-baseweb="input"] svg { color:var(--sg-text2); fill:var(--sg-text2); }
+div[data-baseweb="popover"] > div, [role="listbox"], div[data-baseweb="menu"] { background:var(--sg-card) !important; border-color:var(--sg-line) !important; }
+[role="option"] { color:var(--sg-ink) !important; background:transparent; }
+[role="option"]:hover, [role="option"][aria-selected="true"] { background:var(--sg-n-soft) !important; }
+div[data-baseweb="calendar"], div[data-baseweb="calendar"] > div, div[data-baseweb="calendar"] div[role="grid"], [data-testid="stDateInputPopover"], [role="dialog"]:has([role="grid"]) { background:var(--sg-card) !important; color:var(--sg-ink); }
+div[data-baseweb="calendar"] button, div[data-baseweb="calendar"] [role="gridcell"] div:not([aria-selected="true"]) { color:var(--sg-ink); }
+div[data-baseweb="calendar"] svg { fill:var(--sg-ink); color:var(--sg-ink); }
+div[data-testid="stPopoverBody"] { background:var(--sg-card) !important; color:var(--sg-ink); }
+[data-testid="stTooltipContent"], div[data-baseweb="tooltip"] > div { background:var(--sg-card) !important; color:var(--sg-ink) !important;
+   border:1px solid var(--sg-line); }
+[data-testid="stTooltipContent"] p { color:var(--sg-ink) !important; }
+.modebar-btn path { fill:var(--sg-text2) !important; } .modebar { background:transparent !important; }
+div[data-testid="stTooltipIcon"] svg, [data-testid="stTooltipHoverTarget"] svg { stroke:var(--sg-text2); color:var(--sg-text2); }
+"""
+
+
+def theme_css(dark=False):
+    c = _DARK if dark else _LIGHT
+    v = ";".join(f"--sg-{k.replace('_', '-')}:{val}" for k, val in c.items())
+    return f"<style>:root{{{v}}}" + (_DARK_NATIVE if dark else "") + "</style>"
+
+
+# ------------------------------------------------------------------ kepadatan tampilan: Ringkas
+COMPACT_CSS = """<style>
+.block-container { padding-bottom:1rem; }
+div[data-testid="stVerticalBlock"] { gap:.55rem; } div[data-testid="stHorizontalBlock"] { gap:.6rem; }
+div.st-key-topbar { padding:.3rem .5rem .3rem .8rem; margin-bottom:.5rem; }
+div[data-testid="stHorizontalBlock"]:has(.sg-filter-mark) { padding:.45rem .8rem .05rem; margin-bottom:.5rem; }
+.sg-hero { padding:.8rem 1.3rem .75rem; margin-bottom:.55rem; border-radius:16px; }
+.sg-hero h1 { font-size:1.4rem; margin:.1rem 0 .35rem; } .sg-hero p { display:none; } .sg-hero .eyebrow { font-size:.64rem; }
+.sg-pill { padding:.2rem .65rem; font-size:.72rem; }
+.kpi { padding:.6rem .75rem .55rem; min-height:118px; margin-bottom:.5rem; --spark-h:24px; }
+.kpi-ico { width:30px; height:30px; } .kpi-ico svg { width:17px; height:17px; }
+.kpi-value { font-size:clamp(1.15rem, 1.35vw, 1.4rem); } .kpi-mid { margin:.3rem 0 .2rem; }
+.spark { margin:.05rem 0 .35rem; }
+div[class*="st-key-card_"] { padding:.6rem .75rem .35rem; }
+.sg-card-title { font-size:.98rem; } .sg-card-sub { font-size:.72rem; margin-bottom:.1rem; }
+.sg-table td { padding:.3rem .45rem; } .sg-table th { padding:.3rem .45rem; }
+.ins-wrap { padding:.7rem .8rem .3rem; } .ins { padding:.45rem .6rem; margin-bottom:.45rem; }
+.mix-row { padding:.25rem 0; } .br-row { padding:.4rem 0; } .ring-item { padding:.25rem 0; }
+.tile { padding:.6rem .8rem; } .tiles { gap:10px; margin-bottom:.55rem; }
+section[data-testid="stSidebar"] label[data-testid="stRadioOption"] { padding:.42rem .75rem; }
+</style>"""
+
 
 # Hitung naik (count-up) angka KPI. Nilai akhir sudah ada di HTML, jadi tanpa JS atau dengan
 # prefers-reduced-motion angka langsung tampil apa adanya. Satu MutationObserver untuk semua render ulang.
@@ -361,12 +484,33 @@ def sparkline(values, tone="n", w=240, h=34):
     pts = [(i / (len(vals) - 1) * (w - 4) + 2, h - 4 - (v - lo) / rng * (h - 10)) for i, v in enumerate(vals)]
     line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
     area = f"M{pts[0][0]:.1f},{h} L" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + f" L{pts[-1][0]:.1f},{h} Z"
-    stroke, fill = {"bad": (P, P_SOFT), "ok": (GR, GR_SOFT)}.get(tone, (N, N_SOFT))
-    lx, ly = pts[-1]
-    return (f"<svg class='spark' width='100%' height='{h}' viewBox='0 0 {w} {h}' preserveAspectRatio='none' aria-hidden='true' style='background:{BG}'>"
-            f"<path d='{area}' fill='{fill}' opacity='.9'/>"
-            f"<polyline class='ln' points='{line}' fill='none' stroke='{stroke}' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke'/>"
+    tone = tone if tone in ("bad", "ok") else "n"
+    return (f"<svg class='spark t-{tone}' width='100%' height='{h}' viewBox='0 0 {w} {h}' preserveAspectRatio='none' aria-hidden='true'>"
+            f"<path d='{area}' style='fill:var(--skf)' opacity='.9'/>"
+            f"<polyline class='ln' points='{line}' fill='none' style='stroke:var(--sk)' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' vector-effect='non-scaling-stroke'/>"
             f"</svg>")
+
+
+def crumb_html(page, group):
+    return (f"<div class='sg-crumb'><span>SutanGrill</span><span class='sep'>/</span><span>{group}</span>"
+            f"<span class='sep'>/</span><b>{page}</b></div>")
+
+
+def synth_chip_html():
+    return ("<span class='sg-chip-synth' title='Data sintetis 1-31 Oktober 2026; pola dirancang sehingga temuan tidak dapat "
+            f"digeneralisasi ke restoran nyata. Koordinat asal pelanggan bersifat pendekatan.'>{icon('db', 13)}Data sintetis</span>")
+
+
+def user_html(scope):
+    return (f"<span class='sg-user'><span class='av' aria-hidden='true'>MR</span><span><b>Manajer Restoran</b>"
+            f"<small>{scope}</small></span></span>")
+
+
+def bell_item_html(item, module):
+    ok = item["level"] == "ok"
+    mark = "&#10004; Aman" if ok else "&#9650; Perlu tindakan"
+    return (f"<div class='bell-item {'ok' if ok else ''}'><span class='ins-name'>{mark} &middot; {item['name']}</span>"
+            f"<div class='bell-title'>{item['title']}</div><div class='bell-mod'>Modul: {module}</div></div>")
 
 
 def topbar(page, group, alerts, scope):
@@ -374,7 +518,7 @@ def topbar(page, group, alerts, scope):
     title = f"{alerts} peringatan aktif" if alerts else "Tidak ada peringatan aktif"
     return (f"<div class='sg-top'><div class='sg-crumb'><span>SutanGrill</span><span class='sep'>/</span><span>{group}</span>"
             f"<span class='sep'>/</span><b>{page}</b></div>"
-            f"<div class='sg-top-r'><span class='sg-chip-synth' title='Data sintetis 1-31 Oktober 2026; pola dirancang sehingga temuan tidak dapat digeneralisasi ke restoran nyata. Koordinat asal pelanggan bersifat pendekatan.'>{icon('db', 13, G_TEXT)}Data sintetis</span>"
+            f"<div class='sg-top-r'><span class='sg-chip-synth' title='Data sintetis 1-31 Oktober 2026; pola dirancang sehingga temuan tidak dapat digeneralisasi ke restoran nyata. Koordinat asal pelanggan bersifat pendekatan.'>{icon('db', 13)}Data sintetis</span>"
             f"<span class='sg-bell' title='{title}' aria-label='{title}'>{icon('bell', 18)}{badge}</span>"
             f"<span class='sg-user'><span class='av' aria-hidden='true'>MR</span><span><b>Manajer Restoran</b><small>{scope}</small></span></span>"
             f"</div></div>")
@@ -455,7 +599,7 @@ def ring_card(rows, fmt_num):
         circ = 2 * math.pi * rad
         prog = 0 if r["progress"] != r["progress"] else r["progress"]
         col = GR if r["ok"] else P
-        arcs += (f"<circle cx='100' cy='100' r='{rad}' fill='none' stroke='#F1EBE2' stroke-width='10'/>"
+        arcs += (f"<circle cx='100' cy='100' r='{rad}' fill='none' style='stroke:var(--sg-ring-track)' stroke-width='10'/>"
                  f"<circle class='ring-arc' style='--d:{k * 60}ms' cx='100' cy='100' r='{rad}' fill='none' stroke='{col}' stroke-width='10' "
                  f"stroke-linecap='round' stroke-dasharray='{circ * prog / 100:.1f} {circ:.1f}'/>"
                  f"<text class='ring-lbl' style='--d:{k * 60 + 300}ms' x='100' y='{100 - rad + 3.2:.1f}' text-anchor='middle'>{k + 1}</text>")

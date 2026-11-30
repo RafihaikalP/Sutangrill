@@ -866,3 +866,85 @@ def fig_occ_clock(F, cabang="Semua cabang"):
     avg = occ.minutes.sum() / (tables * 12 * 60 * F.n_days) * 100 if tables else np.nan
     return clock_fig(v, cols, "Okupansi %{r:.1f}%", "okupansi", pct(avg), "rata-rata harian",
                      ref=25, ref_label="target 25%", rmax=max(45, v.max() * 1.1), suffix="%")
+
+
+# ------------------------------------------------------------ tema gelap untuk grafik Plotly
+DARK = dict(ink="#F2ECE3", text2="#B9AFA3", line="#3A3234", card="#221D1E", series="#D8CEC1", fill="#4A4143")
+_COLOR_PATHS = ("marker.color", "marker.colors", "marker.line.color", "line.color", "fillcolor", "textfont.color")
+
+
+def dark_swap(c):
+    """Petakan warna yang hilang di latar gelap: charcoal -> krem muda, putih -> warna kartu, garis kisi -> abu gelap."""
+    if isinstance(c, str):
+        u = c.upper()
+        if u == BRAND["neutral"].upper():
+            return DARK["series"]
+        if u in ("#FFFFFF", "#FFF", "WHITE"):
+            return DARK["card"]
+        if u == BRAND["grid"].upper():
+            return DARK["fill"]
+        return c
+    if isinstance(c, (list, tuple, np.ndarray)):
+        return [dark_swap(x) for x in c]
+    return c
+
+
+def _get(obj, path):
+    for part in path.split("."):
+        try:
+            obj = obj[part]
+        except (KeyError, ValueError, TypeError, AttributeError):
+            return None
+        if obj is None:
+            return None
+    return obj
+
+
+def _set(obj, path, val):
+    d = val
+    for part in reversed(path.split(".")):
+        d = {part: d}
+    try:
+        obj.update(d)
+    except (ValueError, TypeError):
+        pass
+
+
+def theme_fig(fig):
+    """Ubah grafik (dibuat untuk tema terang) agar terbaca di tema gelap. Data tidak berubah, hanya warna."""
+    k = DARK
+    for tr in fig.data:
+        for path in _COLOR_PATHS:
+            val = _get(tr, path)
+            if val is None:
+                continue
+            new = dark_swap(val)
+            if (list(new) if isinstance(new, (list, tuple)) else new) != (list(val) if isinstance(val, (list, tuple, np.ndarray)) else val):
+                _set(tr, path, new)
+    fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                      font=dict(color=k["ink"]), title_font_color=k["ink"],
+                      legend=dict(font=dict(color=k["ink"]), bgcolor="rgba(0,0,0,0)"),
+                      hoverlabel=dict(bgcolor=k["card"], bordercolor=k["line"], font=dict(color=k["ink"])))
+    axis = dict(gridcolor=k["line"], linecolor=k["text2"], zerolinecolor=k["line"],
+                tickfont=dict(color=k["text2"]), title=dict(font=dict(color=k["text2"])))
+    fig.update_xaxes(**axis)
+    fig.update_yaxes(**axis)
+    if any(t.type in ("barpolar", "scatterpolar") for t in fig.data):
+        fig.update_layout(polar=dict(bgcolor=k["card"],
+                                     angularaxis=dict(gridcolor=k["line"], linecolor=k["line"], tickfont=dict(color=k["ink"])),
+                                     radialaxis=dict(gridcolor=k["line"])))
+    for sh in fig.layout.shapes or ():
+        if sh.line is not None and isinstance(sh.line.color, str) and sh.line.color.upper() == BRAND["neutral"].upper():
+            sh.line.color = k["text2"]
+        if isinstance(sh.fillcolor, str) and sh.fillcolor.upper() == BRAND["grid"].upper():
+            sh.fillcolor = k["fill"]
+    for an in fig.layout.annotations or ():
+        if an.font.color in (None, BRAND["neutral"]):
+            an.font.color = k["ink"]
+        if an.text:
+            an.text = an.text.replace("#6B655C", k["text2"])
+    if fig.layout.coloraxis.colorbar is not None:
+        fig.update_coloraxes(colorbar=dict(tickfont=dict(color=k["text2"]), title=dict(font=dict(color=k["text2"]))))
+    if any(t.type in ("scattermap", "scattermapbox") for t in fig.data):
+        fig.update_layout(map_style="carto-darkmatter")
+    return fig

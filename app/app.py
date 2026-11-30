@@ -50,10 +50,39 @@ def nav_css(badges):
             out.append(f"{base}:nth-child({i}) p::after {{content:'{n}'; margin-left:auto; min-width:20px; height:20px; padding:0 6px; "
                        f"border-radius:999px; background:#F5E6E2; color:{BRAND['primary']}; font-size:.7rem; font-weight:800; "
                        f"display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box;}}")
+    n = badges.get("Alerts", 0)
+    out.append("div.st-key-bell button::after {content:'%s'; position:absolute; top:-7px; right:-7px; min-width:19px; height:19px; "
+               "padding:0 5px; border-radius:999px; background:%s; color:#FFF; font-size:.66rem; font-weight:800; display:flex; "
+               "align-items:center; justify-content:center; box-sizing:border-box; border:2px solid var(--sg-card); "
+               "animation:sg-pulse 500ms ease-out 3;}" % (n, BRAND["primary"] if n else BRAND["success"]))
     return "<style>" + "\n".join(out) + "</style>"
 
 
-st.markdown(ui.CSS, unsafe_allow_html=True)
+# ------------------------------------------------- preferensi tampilan: tema & kepadatan
+QP = st.query_params
+if "pref_tema" not in st.session_state:
+    st.session_state.pref_tema = "Gelap" if QP.get("tema") == "gelap" else "Terang"
+if "pref_padat" not in st.session_state:
+    st.session_state.pref_padat = "Ringkas" if QP.get("kepadatan") == "ringkas" else "Nyaman"
+
+
+def save_prefs():
+    st.query_params["tema"] = st.session_state.pref_tema.lower()
+    st.query_params["kepadatan"] = st.session_state.pref_padat.lower()
+
+
+def toggle_theme():
+    st.session_state.pref_tema = "Terang" if st.session_state.pref_tema == "Gelap" else "Gelap"
+    save_prefs()
+
+
+def goto(module):
+    st.session_state.nav = module
+
+
+DARK = st.session_state.pref_tema == "Gelap"
+COMPACT = st.session_state.pref_padat == "Ringkas"
+st.markdown(ui.CSS + ui.theme_css(DARK) + (ui.COMPACT_CSS if COMPACT else ""), unsafe_allow_html=True)
 
 
 @st.cache_resource(show_spinner="Memuat data...")
@@ -73,7 +102,7 @@ dmin, dmax = D.orders.date.min().date(), D.orders.date.max().date()
 names = list(C.SHORT.values())
 cats_all = sorted(D.menu.category.unique())
 
-topbar_slot = st.empty()
+topbar_box = st.container(key="topbar", horizontal=True, vertical_alignment="center", gap="small")
 fc = st.columns([1.3, 1.5, 1.7, 0.75], vertical_alignment="bottom")
 with fc[0]:
     st.markdown("<span class='sg-filter-mark'></span>", unsafe_allow_html=True)
@@ -104,7 +133,47 @@ with st.sidebar:
     st.markdown(ui.sidebar_brand(logo_b64()) + nav_css(badges), unsafe_allow_html=True)
     page = st.radio("Modul dasbor", [m for m, _ in MODULES], key="nav", label_visibility="collapsed")
 
-topbar_slot.markdown(ui.topbar(page, PAGE_GROUP[page], alerts, scope), unsafe_allow_html=True)
+
+
+def bell_body():
+    """Isi popover lonceng: daftar empat aturan insight, tiap aturan bisa langsung membuka modulnya."""
+    head = f"{alerts} peringatan aktif dari 4 aturan" if alerts else "Tidak ada peringatan aktif"
+    st.markdown(f"<div class='sg-pop-title'>{head}</div>", unsafe_allow_html=True)
+    if not INS:
+        st.markdown("<div class='sg-pop-note'>Pilih minimal satu cabang dan kategori untuk menghitung peringatan.</div>",
+                    unsafe_allow_html=True)
+        return
+    for k, item in enumerate(sorted(INS, key=lambda x: x["level"] == "ok")):
+        mod = RULE_MODULE[item["name"]]
+        st.markdown(ui.bell_item_html(item, mod), unsafe_allow_html=True)
+        st.button(f"Buka {mod}", key=f"bell_go_{k}", on_click=goto, args=(mod,), type="tertiary",
+                  icon=":material/arrow_forward:", icon_position="right")
+    st.button("Lihat semua di Alerts", key="bell_all", on_click=goto, args=("Alerts",), width="stretch",
+              icon=":material/notifications:")
+
+
+def prefs_body():
+    st.markdown("<div class='sg-pop-title'>Tampilan</div>", unsafe_allow_html=True)
+    st.segmented_control("Tema", ["Terang", "Gelap"], key="pref_tema", on_change=save_prefs, required=True,
+                         format_func=lambda x: (":material/light_mode: " if x == "Terang" else ":material/dark_mode: ") + x)
+    st.segmented_control("Kepadatan", ["Nyaman", "Ringkas"], key="pref_padat", on_change=save_prefs, required=True,
+                         format_func=lambda x: (":material/view_agenda: " if x == "Nyaman" else ":material/view_compact: ") + x)
+    st.markdown("<div class='sg-pref-note'>Ringkas memperkecil jarak, kartu, dan tinggi grafik agar lebih banyak isi muat di layar. "
+                "Pilihan disimpan di alamat halaman (URL), sehingga tetap sama saat dimuat ulang atau dibagikan.</div>",
+                unsafe_allow_html=True)
+
+
+with topbar_box:
+    st.markdown(ui.crumb_html(page, PAGE_GROUP[page]), unsafe_allow_html=True, width="stretch")
+    st.markdown(ui.synth_chip_html(), unsafe_allow_html=True, width="content")
+    with st.popover(":material/notifications:", key="bell",
+                    help=f"{alerts} peringatan aktif" if alerts else "Tidak ada peringatan aktif"):
+        bell_body()
+    st.button(":material/light_mode:" if DARK else ":material/dark_mode:", key="theme_btn", on_click=toggle_theme,
+              help="Ganti ke mode terang" if DARK else "Ganti ke mode gelap")
+    with st.popover(":material/tune:", key="prefs", help="Pengaturan tampilan: tema dan kepadatan"):
+        prefs_body()
+    st.markdown(ui.user_html(scope), unsafe_allow_html=True, width="content")
 
 if F is None:
     st.warning("Pilih minimal satu cabang dan satu kategori menu.")
@@ -210,6 +279,10 @@ def card(key, title, sub="", fig=None, fig_fn=None, control=None, body=None, dat
             card_menu(key, title, sub, data)
         if fig is not None:
             fig.update_layout(title=None, margin=dict(t=20))
+            if COMPACT:
+                fig.update_layout(height=int((fig.layout.height or 380) * .8))
+            if DARK:
+                C.theme_fig(fig)
             st.plotly_chart(fig, width="stretch", key=ckey or f"pl_{key}", config={"displaylogo": False})
         if body:
             body(val)
@@ -231,10 +304,6 @@ def pick_branch(key):
     def _c():
         return st.selectbox("Cabang", BR_OPTS, key=f"{key}_{BR_KEY}", label_visibility="collapsed", width=190)
     return _c
-
-
-def goto(module):
-    st.session_state.nav = module
 
 
 def branch_summary():
@@ -366,10 +435,13 @@ def page_data():
         cols = ["order_id", "cabang", "order_datetime", "order_type", "payment_method", "net_sales", "prep_minutes", "is_delayed"]
 
         def preview(_):
-            st.dataframe(F.oc[cols].head(300), hide_index=True, height=360,
-                         column_config={"net_sales": st.column_config.NumberColumn("net_sales (Rp)", format="localized"),
-                                        "order_datetime": st.column_config.DatetimeColumn("waktu", format="DD/MM/YYYY HH:mm")})
-        card("preview", "Pratinjau Pesanan", f"300 baris pertama dari {C.thousands(len(F.oc))} pesanan sesuai filter",
+            rows = [[r.order_id, r.cabang, f"{r.order_datetime:%d/%m/%Y %H:%M}", r.order_type, r.payment_method,
+                     C.idr(r.net_sales), C.num(r.prep_minutes), ("Terlambat", "bad") if r.is_delayed else ("Tepat", "ok")]
+                    for r in F.oc[cols].head(100).itertuples()]
+            st.markdown("<div class='sg-scroll'>" + ui.table_html(
+                ["ID", "Cabang", "Waktu", "Jenis", "Bayar", "Penjualan", "Persiapan (mnt)", "Status"], rows,
+                ["", "", "", "", "", "r", "r", ""]) + "</div>", unsafe_allow_html=True)
+        card("preview", "Pratinjau Pesanan", f"100 baris pertama dari {C.thousands(len(F.oc))} pesanan sesuai filter; semua baris ada di unduhan",
              data=F.oc[cols], body=preview)
     with c2:
         def downloads(_):
@@ -443,7 +515,7 @@ if page == "Overview":
         mix = C.order_mix(F)
 
         def mix_body(_):
-            st.markdown(ui.mix_summary(mix, C.MIX_COLOR, C.thousands, C.pct, C.idr), unsafe_allow_html=True)
+            st.markdown(ui.mix_summary(mix, {k: (C.dark_swap(v) if DARK else v) for k, v in C.MIX_COLOR.items()}, C.thousands, C.pct, C.idr), unsafe_allow_html=True)
             st.button("Lihat detail di modul Orders", icon=":material/arrow_forward:", icon_position="right",
                       on_click=goto, args=("Orders",), width="stretch", key="go_orders")
         card("mix", "Komposisi Jenis Pesanan", "Dine-in, takeaway, dan delivery", fig=C.fig_order_donut(F), body=mix_body,
